@@ -1,0 +1,59 @@
+<!-- prpipe:portfolio:start -->
+
+## Open-Source Contributions
+
+I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
+
+*Updated November 27, 2026*
+
+| Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
+|:---:|:---:|:---:|:---:|:---:|
+| **2** | **2** | JavaScript, TypeScript | **1.8 hours** | **18.9k** |
+
+```mermaid
+pie title Merged contributions by type
+    "Documentation" : 1
+    "Project metadata" : 1
+```
+
+```mermaid
+xychart-beta
+    title "Cumulative merged pull requests"
+    x-axis ["Nov 27"]
+    y-axis "Merged PRs" 0 --> 5
+    line [2]
+```
+
+### Merged
+
+#### neomjs/neo: Fix invalid Human snippet in Overrides guide (#22321)
+Merged Nov 27, 2026 · [PR #22336](https://github.com/neomjs/neo/pull/22336) · fixes [#22321](https://github.com/neomjs/neo/issues/22321)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | JavaScript | +5 / -4 lines, 1 file | 2.6 hours |
+
+**What was wrong:** The Human example in learn/javascript/Overrides.md had a stray comma after `speak()` and the class's closing brace was not on its own line, so the snippet was not valid as an ES module. Also, `Neo.create(Human, ...)` came before `Neo.setupClass(Human)`, so the class was not set up before it was used.  
+**What I changed:** I removed the stray comma, put the class's closing brace on its own line, and moved `export default Neo.setupClass(Human);` directly under the class so it runs before `Neo.create`. The change is limited to that one fence (+5 / -4). I checked it by manual review and did not run `node --check` myself. A maintainer reported that the original fence fails `node --check` as an ES module and the edited fence passes, on commit 614078a2eb.  
+**What I learned:** I learned that code fences in this project's docs are checked with `node --check` as ES modules, so a single stray comma after a class method is enough to make an example invalid. I also learned that `Neo.setupClass` has to run before `Neo.create` for the example to make sense.
+
+#### thesysdev/openui: Add Commonly to ADOPTERS.md (#1732)
+Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744) · fixes [#1732](https://github.com/thesysdev/openui/issues/1732)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Project metadata | TypeScript | +1 / -0 lines, 1 file | 58 min |
+
+**What was wrong:** ADOPTERS.md had no entry for Commonly, an Apache-2.0 workspace that uses @openuidev/react-lang to render agent cards, so the project's adopter list did not reflect the tool's use of OpenUI. Issue #1732 asked for it to be added to the Companies and teams table.  
+**What I changed:** I added one row for Commonly to the Companies and teams table in ADOPTERS.md, with the contact column linking to the Team-Commonly GitHub organization. The diff is +1/-0. The change is docs-only, so no tests applied, and I did not re-align the table padding.  
+**What I learned:** I learned that ADOPTERS.md is a plain Markdown table, so a new adopter is a single row and the table renders without matching column padding. I also noted that the project's formatter may rewrite that padding, so a row can be valid and still show up as a formatting change.
+
+### In progress
+
+| Project | Pull request | Opened |
+|---|---|---|
+| topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
+| open-telemetry/opentelemetry.io | [docs(obi): explain sampler fallback for invalid configuration](https://github.com/open-telemetry/opentelemetry.io/pull/12880) | Nov 27 |
+| ShisatoYano/AutonomousVehicleControlBeginnersGuide | [Explain motion model equations and discretization in State (#99)](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) | Nov 27 |
+
+<!-- prpipe:portfolio:end -->
