@@ -11,6 +11,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 | **2** | **2** | JavaScript, TypeScript | **1.8 hours** | **18.9k** |
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Documentation" : 1
     "Project metadata" : 1
@@ -19,9 +20,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27"]
+    x-axis ["Nov 14", "Nov 16", "Nov 18", "Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 27"]
     y-axis "Merged PRs" 0 --> 5
-    line [2]
+    line [0, 0, 0, 0, 0, 0, 0, 2]
 ```
 
 ### Merged
