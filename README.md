@@ -4,7 +4,7 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated November 27, 2026*
+*Updated November 28, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
@@ -20,9 +20,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 14", "Nov 16", "Nov 18", "Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 27"]
+    x-axis ["Nov 15", "Nov 17", "Nov 19", "Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 28"]
     y-axis "Merged PRs" 0 --> 5
-    line [0, 0, 0, 0, 0, 0, 0, 2]
+    line [0, 0, 0, 0, 0, 0, 2, 2]
 ```
 
 ### Merged
@@ -53,6 +53,9 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| vllm-project/vllm-omni | [docs(contributing): add worked boundary-change PR handoff example](https://github.com/vllm-project/vllm-omni/pull/11337) | Nov 28 |
+| camunda/camunda-modeler | [fix(camunda-projects): do not group Camunda 7 tabs into projects](https://github.com/camunda/camunda-modeler/pull/6360) | Nov 28 |
+| neomjs/neo | [docs(learn): refresh CodebaseOverview component inventory](https://github.com/neomjs/neo/pull/22639) | Nov 28 |
 | topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
 | open-telemetry/opentelemetry.io | [docs(obi): explain sampler fallback for invalid configuration](https://github.com/open-telemetry/opentelemetry.io/pull/12880) | Nov 27 |
 | ShisatoYano/AutonomousVehicleControlBeginnersGuide | [Explain motion model equations and discretization in State (#99)](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) | Nov 27 |
