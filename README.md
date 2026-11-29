@@ -8,11 +8,12 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **2** | **2** | JavaScript, TypeScript | **1.8 hours** | **18.9k** |
+| **3** | **3** | Python, JavaScript, TypeScript | **2.6 hours** | **20.9k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
+    "Code improvement" : 1
     "Documentation" : 1
     "Project metadata" : 1
 ```
@@ -26,6 +27,17 @@ xychart-beta
 ```
 
 ### Merged
+
+#### ShisatoYano/AutonomousVehicleControlBeginnersGuide: Explain motion model equations and discretization in State (#99)
+Merged Nov 29, 2026 · [PR #333](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) · fixes [#99](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/99)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +44 / -5 lines, 1 file | 45.2 hours |
+
+**What was wrong:** The `State.motion_model` method in `src/components/state/state.py` had no explanation of the kinematic bicycle model, its discretization, or what the A and B matrix entries mean, so readers could not check the update equations against the code.  
+**What I changed:** I added docstring and comment text to `State.motion_model` covering the x, y, yaw, and v updates, the form x_{t+1} = A x_t + B u_t, the forward Euler step with `time_s`, and a reference to Rajamani's Vehicle Dynamics and Control (2012). I compared each A and B entry against the written equations; I did not run the test suite, and the chapter number I cited still needs checking against the book.  
+**What I learned:** I learned that `State.motion_model` advances the state with a forward Euler step of length `time_s`, holding heading and acceleration constant over each step, so the A and B matrices encode that simple update. Documenting it showed me how the matrices map to the bicycle model equations.
 
 #### neomjs/neo: Fix invalid Human snippet in Overrides guide (#22321)
 Merged Nov 27, 2026 · [PR #22336](https://github.com/neomjs/neo/pull/22336) · fixes [#22321](https://github.com/neomjs/neo/issues/22321)
@@ -57,6 +69,5 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | camunda/camunda-modeler | [fix(camunda-projects): do not group Camunda 7 tabs into projects](https://github.com/camunda/camunda-modeler/pull/6360) | Nov 28 |
 | topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
 | open-telemetry/opentelemetry.io | [docs(obi): explain sampler fallback for invalid configuration](https://github.com/open-telemetry/opentelemetry.io/pull/12880) | Nov 27 |
-| ShisatoYano/AutonomousVehicleControlBeginnersGuide | [Explain motion model equations and discretization in State (#99)](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) | Nov 27 |
 
 <!-- prpipe:portfolio:end -->
