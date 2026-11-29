@@ -55,7 +55,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 |---|---|---|
 | vllm-project/vllm-omni | [docs(contributing): add worked boundary-change PR handoff example](https://github.com/vllm-project/vllm-omni/pull/11337) | Nov 28 |
 | camunda/camunda-modeler | [fix(camunda-projects): do not group Camunda 7 tabs into projects](https://github.com/camunda/camunda-modeler/pull/6360) | Nov 28 |
-| neomjs/neo | [docs(learn): refresh CodebaseOverview component inventory](https://github.com/neomjs/neo/pull/22639) | Nov 28 |
 | topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
 | open-telemetry/opentelemetry.io | [docs(obi): explain sampler fallback for invalid configuration](https://github.com/open-telemetry/opentelemetry.io/pull/12880) | Nov 27 |
 | ShisatoYano/AutonomousVehicleControlBeginnersGuide | [Explain motion model equations and discretization in State (#99)](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) | Nov 27 |
