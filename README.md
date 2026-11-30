@@ -4,29 +4,37 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated November 29, 2026*
+*Updated November 30, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **3** | **3** | Python, JavaScript, TypeScript | **2.6 hours** | **20.9k** |
+| **4** | **4** | Python, JavaScript, TypeScript | **10.1 hours** | **33.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
+    "Documentation" : 2
     "Code improvement" : 1
-    "Documentation" : 1
     "Project metadata" : 1
 ```
 
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 16", "Nov 18", "Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 29"]
+    x-axis ["Nov 17", "Nov 19", "Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 29", "Nov 30"]
     y-axis "Merged PRs" 0 --> 5
-    line [0, 0, 0, 0, 0, 0, 2, 3]
+    line [0, 0, 0, 0, 0, 2, 3, 4]
 ```
 
 ### Merged
+
+#### Jeffallan/claude-skills: Game-developer define SerializeFullState for DeltaCompressor
+Merged Nov 30, 2026 · [PR #394](https://github.com/Jeffallan/claude-skills/pull/394) · fixes [#386](https://github.com/Jeffallan/claude-skills/issues/386)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | Python | +16 / -0 lines, 1 file | 17.7 hours |
+
 
 #### ShisatoYano/AutonomousVehicleControlBeginnersGuide: Explain motion model equations and discretization in State (#99)
 Merged Nov 29, 2026 · [PR #333](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) · fixes [#99](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/99)
@@ -66,7 +74,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | Project | Pull request | Opened |
 |---|---|---|
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
-| Jeffallan/claude-skills | [Fix: game-developer define SerializeFullState for DeltaCompressor](https://github.com/Jeffallan/claude-skills/pull/394) | Nov 30 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
 | nextcloud/spreed | [fix(call): show leave call button to guests in voice rooms](https://github.com/nextcloud/spreed/pull/20556) | Nov 29 |
