@@ -65,6 +65,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
 | Jeffallan/claude-skills | [Fix: game-developer define SerializeFullState for DeltaCompressor](https://github.com/Jeffallan/claude-skills/pull/394) | Nov 30 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | actualbudget/actual | [fix(autocomplete): pass item index to getItemProps in category list](https://github.com/actualbudget/actual/pull/9740) | Nov 30 |
