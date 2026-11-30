@@ -4,7 +4,7 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated November 28, 2026*
+*Updated November 29, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
@@ -21,9 +21,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 15", "Nov 17", "Nov 19", "Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 28"]
+    x-axis ["Nov 16", "Nov 18", "Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 29"]
     y-axis "Merged PRs" 0 --> 5
-    line [0, 0, 0, 0, 0, 0, 2, 2]
+    line [0, 0, 0, 0, 0, 0, 2, 3]
 ```
 
 ### Merged
@@ -65,6 +65,9 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| Jeffallan/claude-skills | [Fix: game-developer define SerializeFullState for DeltaCompressor](https://github.com/Jeffallan/claude-skills/pull/394) | Nov 30 |
+| dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
+| actualbudget/actual | [fix(autocomplete): pass item index to getItemProps in category list](https://github.com/actualbudget/actual/pull/9740) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
 | nextcloud/spreed | [fix(call): show leave call button to guests in voice rooms](https://github.com/nextcloud/spreed/pull/20556) | Nov 29 |
 | jupyter-book/mystmd | [docs: remove documentation for deprecated multi-project config](https://github.com/jupyter-book/mystmd/pull/3162) | Nov 29 |
