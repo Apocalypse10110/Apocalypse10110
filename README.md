@@ -35,6 +35,9 @@ Merged Nov 30, 2026 · [PR #394](https://github.com/Jeffallan/claude-skills/pull
 |---|---|---|---|
 | Documentation | Python | +16 / -0 lines, 1 file | 17.7 hours |
 
+**What was wrong:** DeltaCompressor.CompressState called SerializeFullState for a player's first state, but the method was never defined in multiplayer-networking.md, so the C# example could not compile. Without a flags byte on full states, a receiver also could not tell a full state from a delta.  
+**What I changed:** Added a private SerializeFullState(NetworkPlayer) that writes position, rotation, and health in the same order as a delta, with a 0x07 flags byte prefix. I checked it by reading it against CompressState for field order, flag bit positions, and the prefix. I did not compile the snippet or run make validate.  
+**What I learned:** I learned that in this reference, full states and deltas share one flags-prefixed format, so a receiver can use a single read path for both. I also learned that the example's calls must match the flag bit positions that CompressState writes, or the receiver will misread the data.
 
 #### ShisatoYano/AutonomousVehicleControlBeginnersGuide: Explain motion model equations and discretization in State (#99)
 Merged Nov 29, 2026 · [PR #333](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/333) · fixes [#99](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/99)
@@ -73,6 +76,9 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| learningequality/kolibri | [refactor(auth): wrap PasswordResetTokenGenerator in TokenGenerator](https://github.com/learningequality/kolibri/pull/16135) | Dec 1 |
+| envoyproxy/gateway | [docs: add API reference link to response override task](https://github.com/envoyproxy/gateway/pull/10746) | Dec 1 |
+| doobidoo/mcp-memory-service | [fix(dashboard): use the Type field of the add/edit memory modal](https://github.com/doobidoo/mcp-memory-service/pull/2172) | Dec 1 |
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
