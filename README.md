@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **4** | **4** | Python, JavaScript, TypeScript | **10.1 hours** | **33.5k** |
+| **4** | **4** | Python, JavaScript, TypeScript | **10.1 hours** | **33.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -76,6 +76,11 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
+| iTwin/itwinjs-core | [docs(ecname): explain schema/class separator preferences](https://github.com/iTwin/itwinjs-core/pull/10047) | Dec 1 |
+| generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
+| generative-computing/mellea | [docs: add adapter comparison table and pipeline example](https://github.com/generative-computing/mellea/pull/1888) | Dec 1 |
+| ShisatoYano/AutonomousVehicleControlBeginnersGuide | [ci: 👷 Make PR_Evidence and /claim judge the current state and explain ](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/367) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
 | envoyproxy/gateway | [docs: add API reference link to response override task](https://github.com/envoyproxy/gateway/pull/10746) | Dec 1 |
 | doobidoo/mcp-memory-service | [fix(dashboard): use the Type field of the add/edit memory modal](https://github.com/doobidoo/mcp-memory-service/pull/2172) | Dec 1 |
