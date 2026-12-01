@@ -76,7 +76,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| learningequality/kolibri | [refactor(auth): wrap PasswordResetTokenGenerator in TokenGenerator](https://github.com/learningequality/kolibri/pull/16135) | Dec 1 |
+| pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
 | envoyproxy/gateway | [docs: add API reference link to response override task](https://github.com/envoyproxy/gateway/pull/10746) | Dec 1 |
 | doobidoo/mcp-memory-service | [fix(dashboard): use the Type field of the add/edit memory modal](https://github.com/doobidoo/mcp-memory-service/pull/2172) | Dec 1 |
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
