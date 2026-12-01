@@ -4,7 +4,7 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated November 30, 2026*
+*Updated December 1, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
@@ -21,9 +21,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 17", "Nov 19", "Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 29", "Nov 30"]
+    x-axis ["Nov 18", "Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 1"]
     y-axis "Merged PRs" 0 --> 5
-    line [0, 0, 0, 0, 0, 2, 3, 4]
+    line [0, 0, 0, 0, 0, 2, 4, 4]
 ```
 
 ### Merged
