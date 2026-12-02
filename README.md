@@ -4,16 +4,17 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 1, 2026*
+*Updated December 2, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **4** | **4** | Python, JavaScript, TypeScript | **10.1 hours** | **33.6k** |
+| **6** | **6** | Python, Go, JavaScript, TypeScript | **18.5 hours** | **39k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Documentation" : 2
+    "Documentation" : 3
+    "Bug fix" : 1
     "Code improvement" : 1
     "Project metadata" : 1
 ```
@@ -21,12 +22,34 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 18", "Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 1"]
-    y-axis "Merged PRs" 0 --> 5
-    line [0, 0, 0, 0, 0, 2, 4, 4]
+    x-axis ["Nov 19", "Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 2"]
+    y-axis "Merged PRs" 0 --> 8
+    line [0, 0, 0, 0, 2, 3, 4, 6]
 ```
 
 ### Merged
+
+#### doobidoo/mcp-memory-service: Use the Type field of the add/edit memory modal
+Merged Dec 2, 2026 · [PR #2172](https://github.com/doobidoo/mcp-memory-service/pull/2172) · fixes [#2165](https://github.com/doobidoo/mcp-memory-service/issues/2165)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | Python | +193 / -4 lines, 6 files | 26.2 hours |
+
+**What was wrong:** The document upload form and the add/edit memory modal both used `id="memoryType"`. `getElementById` returned the upload select, so saving a memory read the wrong field and wrote the stored type into the upload form's select.  
+**What I changed:** I renamed the upload form's type select to `uploadMemoryType` in `index.html`, including its label, updated the upload code in `app.js` and the option population selector to match, and left the modal's `memoryType` unchanged. I did not run the change in a browser and did not add or run tests for it, so I checked it by reading the diff.  
+**What I learned:** I learned that duplicate element ids in one HTML document are not reported as errors, and `getElementById` silently returns the first match, so a handler can read or write the wrong control without any visible failure.
+
+#### envoyproxy/gateway: Add API reference link to response override task
+Merged Dec 2, 2026 · [PR #10746](https://github.com/envoyproxy/gateway/pull/10746) · fixes [#5943](https://github.com/envoyproxy/gateway/issues/5943)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | Go | +6 / -0 lines, 1 file | 19.2 hours |
+
+**What was wrong:** The response override task page describes the `responseOverride` options but gives readers no link to the API reference that documents those fields. A reader who wants the full field list has no direct path from the task page to it.  
+**What I changed:** I added a "Next Steps" section (6 lines) to the end of the latest response override task page, linking to the BackendTrafficPolicy API reference where `responseOverride` is documented. I confirmed that the anchor exists on the latest API reference page, and the change is docs-only with no tests needed.  
+**What I learned:** I learned that the Envoy Gateway site keeps versioned documentation, and that files under `site/content/en/latest` change only the latest docs. I also learned to check that an anchor such as `api/extension_types#backendtrafficpolicy` exists on the target page before linking to it.
 
 #### Jeffallan/claude-skills: Game-developer define SerializeFullState for DeltaCompressor
 Merged Nov 30, 2026 · [PR #394](https://github.com/Jeffallan/claude-skills/pull/394) · fixes [#386](https://github.com/Jeffallan/claude-skills/issues/386)
@@ -82,17 +105,13 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | generative-computing/mellea | [docs: add adapter comparison table and pipeline example](https://github.com/generative-computing/mellea/pull/1888) | Dec 1 |
 | ShisatoYano/AutonomousVehicleControlBeginnersGuide | [ci: 👷 Make PR_Evidence and /claim judge the current state and explain ](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/367) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
-| envoyproxy/gateway | [docs: add API reference link to response override task](https://github.com/envoyproxy/gateway/pull/10746) | Dec 1 |
-| doobidoo/mcp-memory-service | [fix(dashboard): use the Type field of the add/edit memory modal](https://github.com/doobidoo/mcp-memory-service/pull/2172) | Dec 1 |
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
 | nextcloud/spreed | [fix(call): show leave call button to guests in voice rooms](https://github.com/nextcloud/spreed/pull/20556) | Nov 29 |
 | jupyter-book/mystmd | [docs: remove documentation for deprecated multi-project config](https://github.com/jupyter-book/mystmd/pull/3162) | Nov 29 |
-| actualbudget/actual | [fix(sync-server): allow install scripts for native dependencies](https://github.com/actualbudget/actual/pull/9736) | Nov 29 |
 | vllm-project/vllm-omni | [docs(contributing): add worked boundary-change PR handoff example](https://github.com/vllm-project/vllm-omni/pull/11337) | Nov 28 |
 | camunda/camunda-modeler | [fix(camunda-projects): do not group Camunda 7 tabs into projects](https://github.com/camunda/camunda-modeler/pull/6360) | Nov 28 |
 | topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
-| open-telemetry/opentelemetry.io | [docs(obi): explain sampler fallback for invalid configuration](https://github.com/open-telemetry/opentelemetry.io/pull/12880) | Nov 27 |
 
 <!-- prpipe:portfolio:end -->
