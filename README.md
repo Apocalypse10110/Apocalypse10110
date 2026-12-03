@@ -8,14 +8,14 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **7** | **7** | Python, JavaScript, Go, TypeScript | **19.2 hours** | **41.5k** |
+| **8** | **8** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **43.4k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Documentation" : 3
+    "Code improvement" : 2
     "Bug fix" : 2
-    "Code improvement" : 1
     "Project metadata" : 1
 ```
 
@@ -23,11 +23,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 3"]
-    y-axis "Merged PRs" 0 --> 9
-    line [0, 0, 0, 0, 2, 4, 6, 7]
+    y-axis "Merged PRs" 0 --> 10
+    line [0, 0, 0, 0, 2, 4, 6, 8]
 ```
 
 ### Merged
+
+#### generative-computing/mellea: Add adapter comparison table and pipeline example
+Merged Dec 3, 2026 · [PR #1888](https://github.com/generative-computing/mellea/pull/1888) · fixes [#1474](https://github.com/generative-computing/mellea/issues/1474)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +128 / -30 lines, 3 files | 39.5 hours |
+
+**What was wrong:** The intrinsics guide had no side-by-side view of the adapters, so readers had to open each adapter page to choose one. It also had no example showing how several adapters work together, and the overlapping pairs (factuality-detection and hallucination_detection, requirement-check and policy-guardrails, context-attribution and citations) were not explained.  
+**What I changed:** I added a "Choosing an adapter" table and short notes on the overlapping pairs to docs/docs/advanced/intrinsics.md, plus a "Combining adapters in a pipeline" section with a runnable example in docs/examples/intrinsics/rag_pipeline.py that is listed in the examples README. This was a docs-only change, so no tests were run and the example was not executed.  
+**What I learned:** I learned that some adapters' output contracts were not clear enough to document in a table, so I kept those output columns adapter-specific rather than guessing. I now check an adapter's input and output contract before writing it into shared documentation.
 
 #### camunda/camunda-modeler: Do not group Camunda 7 tabs into projects
 Merged Dec 3, 2026 · [PR #6360](https://github.com/camunda/camunda-modeler/pull/6360) · fixes [#5559](https://github.com/camunda/camunda-modeler/issues/5559)
@@ -113,7 +124,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
 | iTwin/itwinjs-core | [docs(ecname): explain schema/class separator preferences](https://github.com/iTwin/itwinjs-core/pull/10047) | Dec 1 |
 | generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
-| generative-computing/mellea | [docs: add adapter comparison table and pipeline example](https://github.com/generative-computing/mellea/pull/1888) | Dec 1 |
 | ShisatoYano/AutonomousVehicleControlBeginnersGuide | [ci: 👷 Make PR_Evidence and /claim judge the current state and explain ](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/367) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
