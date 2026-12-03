@@ -121,6 +121,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| pandas-dev/pandas | [DOC: add ExtensionDtype.index_class to extensions API reference](https://github.com/pandas-dev/pandas/pull/72582) | Dec 3 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
 | iTwin/itwinjs-core | [docs(ecname): explain schema/class separator preferences](https://github.com/iTwin/itwinjs-core/pull/10047) | Dec 1 |
 | generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
