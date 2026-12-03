@@ -4,17 +4,17 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 2, 2026*
+*Updated December 3, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **6** | **6** | Python, Go, JavaScript, TypeScript | **18.5 hours** | **39k** |
+| **7** | **7** | Python, JavaScript, Go, TypeScript | **19.2 hours** | **41.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Documentation" : 3
-    "Bug fix" : 1
+    "Bug fix" : 2
     "Code improvement" : 1
     "Project metadata" : 1
 ```
@@ -22,12 +22,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 19", "Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 2"]
-    y-axis "Merged PRs" 0 --> 8
-    line [0, 0, 0, 0, 2, 3, 4, 6]
+    x-axis ["Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 3"]
+    y-axis "Merged PRs" 0 --> 9
+    line [0, 0, 0, 0, 2, 4, 6, 7]
 ```
 
 ### Merged
+
+#### camunda/camunda-modeler: Do not group Camunda 7 tabs into projects
+Merged Dec 3, 2026 · [PR #6360](https://github.com/camunda/camunda-modeler/pull/6360) · fixes [#5559](https://github.com/camunda/camunda-modeler/issues/5559)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | JavaScript | +212 / -17 lines, 7 files | 5 days |
+
+**What was wrong:** Camunda 7 tabs opened from a folder containing a process application were colored like project tabs, even though they show no project footer. Tab grouping was based on project folder membership, not on the tab's type.  
+**What I changed:** I changed the tab group computation in CamundaProjectsPlugin so that a tab gets no group unless its type is in CAMUNDA_PROJECT_TAB_TYPES, which limits coloring to Camunda 8 (cloud-*) tabs. The PR also touches the deployment, start-instance, and status bar plugins and the CHANGELOG. My verification is inconsistent: the PR description says spec cases were added and the mocha command passed in a sandbox, but my notes say no test was added and the command was a guess, so this needs to be checked before the entry is published.  
+**What I learned:** I learned that the camunda-projects plugin decides tab coloring from each tab's type, so the explicit allowlist in constants.js is the place to control which tabs get grouped. Folder membership alone does not determine it.
 
 #### doobidoo/mcp-memory-service: Use the Type field of the add/edit memory modal
 Merged Dec 2, 2026 · [PR #2172](https://github.com/doobidoo/mcp-memory-service/pull/2172) · fixes [#2165](https://github.com/doobidoo/mcp-memory-service/issues/2165)
@@ -111,7 +122,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | nextcloud/spreed | [fix(call): show leave call button to guests in voice rooms](https://github.com/nextcloud/spreed/pull/20556) | Nov 29 |
 | jupyter-book/mystmd | [docs: remove documentation for deprecated multi-project config](https://github.com/jupyter-book/mystmd/pull/3162) | Nov 29 |
 | vllm-project/vllm-omni | [docs(contributing): add worked boundary-change PR handoff example](https://github.com/vllm-project/vllm-omni/pull/11337) | Nov 28 |
-| camunda/camunda-modeler | [fix(camunda-projects): do not group Camunda 7 tabs into projects](https://github.com/camunda/camunda-modeler/pull/6360) | Nov 28 |
 | topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
 
 <!-- prpipe:portfolio:end -->
