@@ -121,7 +121,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| nextcloud/spreed | [fix(conversations): show headers of empty custom tags](https://github.com/nextcloud/spreed/pull/20607) | Dec 4 |
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
 | 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
 | pandas-dev/pandas | [DOC: fix replace Raises section and Index.replace value types](https://github.com/pandas-dev/pandas/pull/72583) | Dec 3 |
