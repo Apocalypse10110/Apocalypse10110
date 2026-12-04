@@ -4,17 +4,17 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 3, 2026*
+*Updated December 4, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **8** | **8** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **43.5k** |
+| **10** | **9** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **94.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
+    "Code improvement" : 4
     "Documentation" : 3
-    "Code improvement" : 2
     "Bug fix" : 2
     "Project metadata" : 1
 ```
@@ -22,12 +22,34 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 20", "Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 3"]
-    y-axis "Merged PRs" 0 --> 10
-    line [0, 0, 0, 0, 2, 4, 6, 8]
+    x-axis ["Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 4"]
+    y-axis "Merged PRs" 0 --> 12
+    line [0, 0, 0, 2, 3, 4, 8, 10]
 ```
 
 ### Merged
+
+#### pandas-dev/pandas: Fix replace Raises section and Index.replace value types
+Merged Dec 4, 2026 · [PR #72583](https://github.com/pandas-dev/pandas/pull/72583) · fixes [#72579](https://github.com/pandas-dev/pandas/issues/72579)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +3 / -5 lines, 2 files | 18.6 hours |
+
+**What was wrong:** The Raises section of `DataFrame.replace` and `Series.replace` listed `AssertionError` for the case where `regex` is not a bool and `to_replace` is not None, but that path raises `ValueError`. The `Index.replace` docstring also listed `dict` as an accepted `value` type, although a dict value always raises for an Index.  
+**What I changed:** I changed the Raises entry from `AssertionError` to `ValueError` in `pandas/core/generic.py` and removed `dict` from the accepted `value` types in `pandas/core/indexes/base.py` (+3 / -5, docstring only). I did not build, run the test suite, or test by hand, so the change is verified only by reading the code.  
+**What I learned:** I learned that the `replace` docstrings in `NDFrame` are shared by `DataFrame` and `Series`, so one Raises entry in `generic.py` covers both. I also learned that `Index.replace` rejects dict values, which is why its docstring should not list `dict` as an accepted type.
+
+#### ShisatoYano/AutonomousVehicleControlBeginnersGuide: 👷 Make PR_Evidence and /claim judge the current state and explain refusals
+Merged Dec 4, 2026 · [PR #367](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/367) · fixes [#344](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/344)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +57 / -11 lines, 3 files | 3 days |
+
+**What was wrong:** PR_Evidence read the PR description and labels from the event payload, which is a snapshot taken when the event fired. Reruns therefore saw stale data, and a PR opened with a label such as "no images needed" failed its first run. When /claim could not assign an account, it gave a generic error reply even when the cause was a deleted /claim comment or an account GitHub would not assign.  
+**What I changed:** PR_Evidence now fetches the current description and labels through the API when the job runs, and it has per-PR concurrency with cancel-in-progress so that only the newest run finishes and posts its comment. /claim now checks whether the account can be assigned and whether the /claim comment still exists, and replies with a specific message for each case. I ran the run: scripts of both workflows locally against a stub gh that returned fixed API responses, and checked the exit code and posted comment in 18 cases.  
+**What I learned:** I learned that a GitHub Actions event payload is fixed when the event fires, so a workflow that needs the current PR description or labels has to query the API at run time. I also learned that a rerun reuses the original payload, which is why an edit to the description did not change the result until the check was run against the live API.
 
 #### generative-computing/mellea: Add adapter comparison table and pipeline example
 Merged Dec 3, 2026 · [PR #1888](https://github.com/generative-computing/mellea/pull/1888) · fixes [#1474](https://github.com/generative-computing/mellea/issues/1474)
@@ -123,11 +145,9 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 |---|---|---|
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
 | 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
-| pandas-dev/pandas | [DOC: fix replace Raises section and Index.replace value types](https://github.com/pandas-dev/pandas/pull/72583) | Dec 3 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
 | iTwin/itwinjs-core | [docs(ecname): explain schema/class separator preferences](https://github.com/iTwin/itwinjs-core/pull/10047) | Dec 1 |
 | generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
-| ShisatoYano/AutonomousVehicleControlBeginnersGuide | [ci: 👷 Make PR_Evidence and /claim judge the current state and explain ](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/367) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
