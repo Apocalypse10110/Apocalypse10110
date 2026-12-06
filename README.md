@@ -4,11 +4,11 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 4, 2026*
+*Updated December 5, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **10** | **9** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **94.9k** |
+| **10** | **9** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **95.8k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -22,9 +22,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 21", "Nov 23", "Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 4"]
+    x-axis ["Nov 22", "Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 4", "Dec 5"]
     y-axis "Merged PRs" 0 --> 12
-    line [0, 0, 0, 2, 3, 4, 8, 10]
+    line [0, 0, 0, 2, 4, 6, 10, 10]
 ```
 
 ### Merged
@@ -143,6 +143,8 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| processing/p5.js-web-editor | [fix(upload): only show size limit error for limit 403s](https://github.com/processing/p5.js-web-editor/pull/4476) | Dec 6 |
+| processing/p5.js-web-editor | [feat(collections): use in-app modal to confirm collection deletion](https://github.com/processing/p5.js-web-editor/pull/4475) | Dec 6 |
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
 | 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
