@@ -8,13 +8,13 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **10** | **9** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **97.7k** |
+| **11** | **10** | Python, TypeScript, JavaScript, Go | **26.2 hours** | **98.7k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
+    "Documentation" : 4
     "Code improvement" : 4
-    "Documentation" : 3
     "Bug fix" : 2
     "Project metadata" : 1
 ```
@@ -23,11 +23,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 4", "Dec 6", "Dec 7"]
-    y-axis "Merged PRs" 0 --> 12
-    line [0, 0, 2, 4, 6, 10, 10, 10]
+    y-axis "Merged PRs" 0 --> 14
+    line [0, 0, 2, 4, 6, 10, 10, 11]
 ```
 
 ### Merged
+
+#### iTwin/itwinjs-core: Explain schema/class separator preferences
+Merged Dec 7, 2026 · [PR #10047](https://github.com/iTwin/itwinjs-core/pull/10047) · fixes [#7631](https://github.com/iTwin/itwinjs-core/issues/7631)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | TypeScript | +7 / -2 lines, 1 file | 6 days |
+
+**What was wrong:** The ECName page still referred to WSG and did not explain that `.` is preferred over `:` as the schema/class separator in TypeScript. Readers had no guidance on which separator to use in each context.  
+**What I changed:** I removed the WSG reference and rewrote the Full Name paragraph to state which separator applies to each API and format, including that ECSchemaXML uses `:` for item references and that schema full names require `:`. I checked the TypeScript parsing by reading `SchemaView.ts`, but I did not run tests because this is a docs-only change.  
+**What I learned:** I learned that the TypeScript parser in `SchemaView.ts` accepts both `.` and `:` as separators and gives `:` precedence when both appear, which differs from the `.` preference the docs describe for TypeScript and ECSchemaJSON. That gap is why I kept the wording general.
 
 #### pandas-dev/pandas: Fix replace Raises section and Index.replace value types
 Merged Dec 4, 2026 · [PR #72583](https://github.com/pandas-dev/pandas/pull/72583) · fixes [#72579](https://github.com/pandas-dev/pandas/issues/72579)
@@ -143,6 +154,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| elmohq/elmo | [refactor(www): use Response.json for marketing site JSON routes](https://github.com/elmohq/elmo/pull/1328) | Dec 7 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
 | processing/p5.js-web-editor | [fix(upload): only show size limit error for limit 403s](https://github.com/processing/p5.js-web-editor/pull/4476) | Dec 6 |
@@ -150,7 +162,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
 | 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
-| iTwin/itwinjs-core | [docs(ecname): explain schema/class separator preferences](https://github.com/iTwin/itwinjs-core/pull/10047) | Dec 1 |
 | generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
 | lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
