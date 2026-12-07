@@ -4,11 +4,11 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 6, 2026*
+*Updated December 7, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **10** | **9** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **97.1k** |
+| **10** | **9** | Python, JavaScript, Go, TypeScript | **22.7 hours** | **97.7k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -22,9 +22,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 23", "Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 6"]
+    x-axis ["Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 4", "Dec 6", "Dec 7"]
     y-axis "Merged PRs" 0 --> 12
-    line [0, 0, 2, 3, 4, 8, 10, 10]
+    line [0, 0, 2, 4, 6, 10, 10, 10]
 ```
 
 ### Merged
