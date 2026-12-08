@@ -4,17 +4,17 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 7, 2026*
+*Updated December 8, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **11** | **10** | Python, TypeScript, JavaScript, Go | **26.2 hours** | **99k** |
+| **12** | **11** | Python, TypeScript, JavaScript, Go | **29.2 hours** | **100.7k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
+    "Code improvement" : 5
     "Documentation" : 4
-    "Code improvement" : 4
     "Bug fix" : 2
     "Project metadata" : 1
 ```
@@ -22,12 +22,20 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 24", "Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 4", "Dec 6", "Dec 7"]
-    y-axis "Merged PRs" 0 --> 14
-    line [0, 0, 2, 4, 6, 10, 10, 11]
+    x-axis ["Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 8"]
+    y-axis "Merged PRs" 0 --> 15
+    line [0, 2, 3, 4, 8, 10, 11, 12]
 ```
 
 ### Merged
+
+#### elmohq/elmo: Use Response.json for marketing site JSON routes
+Merged Dec 8, 2026 · [PR #1328](https://github.com/elmohq/elmo/pull/1328) · fixes [#1327](https://github.com/elmohq/elmo/issues/1327)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | TypeScript | +6 / -13 lines, 6 files | 32.1 hours |
+
 
 #### iTwin/itwinjs-core: Explain schema/class separator preferences
 Merged Dec 7, 2026 · [PR #10047](https://github.com/iTwin/itwinjs-core/pull/10047) · fixes [#7631](https://github.com/iTwin/itwinjs-core/issues/7631)
@@ -154,7 +162,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| elmohq/elmo | [refactor(www): use Response.json for marketing site JSON routes](https://github.com/elmohq/elmo/pull/1328) | Dec 7 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
 | processing/p5.js-web-editor | [fix(upload): only show size limit error for limit 403s](https://github.com/processing/p5.js-web-editor/pull/4476) | Dec 6 |
