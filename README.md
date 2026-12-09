@@ -165,6 +165,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
 | super-productivity/super-productivity | [fix(gitlab): map issue description to task notes](https://github.com/super-productivity/super-productivity/pull/12397) | Dec 9 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
