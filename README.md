@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **12** | **11** | Python, TypeScript, JavaScript, Go | **29.2 hours** | **100.7k** |
+| **12** | **11** | Python, TypeScript, JavaScript, Go | **29.2 hours** | **100.8k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -36,6 +36,9 @@ Merged Dec 8, 2026 · [PR #1328](https://github.com/elmohq/elmo/pull/1328) · fi
 |---|---|---|---|
 | Code improvement | TypeScript | +6 / -13 lines, 6 files | 32.1 hours |
 
+**What was wrong:** Five marketing-site routes under apps/www built JSON responses by hand with `new Response(JSON.stringify(...))` and set `Content-Type` manually. This was more verbose and easier to get wrong than necessary.  
+**What I changed:** I switched those five routes to `Response.json(...)`, keeping existing headers and the plain-text branch of refresh.ts unchanged. The project's tests passed in a sandbox, but I did not run the routes or compare live responses by hand, and I did not run lint.  
+**What I learned:** I learned that `Response.json()` keeps a `Content-Type` already supplied in its headers, so passing `aiCatalogHeaders` does not overwrite the CORS header or the JSON type. I also learned that this project's route handlers use tab indentation, which I had to preserve when rewriting refresh.ts.
 
 #### iTwin/itwinjs-core: Explain schema/class separator preferences
 Merged Dec 7, 2026 · [PR #10047](https://github.com/iTwin/itwinjs-core/pull/10047) · fixes [#7631](https://github.com/iTwin/itwinjs-core/issues/7631)
@@ -162,6 +165,8 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| super-productivity/super-productivity | [fix(gitlab): map issue description to task notes](https://github.com/super-productivity/super-productivity/pull/12397) | Dec 9 |
+| pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
 | processing/p5.js-web-editor | [fix(upload): only show size limit error for limit 403s](https://github.com/processing/p5.js-web-editor/pull/4476) | Dec 6 |
