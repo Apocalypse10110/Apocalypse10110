@@ -4,11 +4,11 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 8, 2026*
+*Updated December 9, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **12** | **11** | Python, TypeScript, JavaScript, Go | **29.2 hours** | **100.8k** |
+| **12** | **11** | Python, TypeScript, JavaScript, Go | **29.2 hours** | **101.3k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -22,9 +22,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 25", "Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 8"]
+    x-axis ["Nov 26", "Nov 28", "Nov 30", "Dec 2", "Dec 4", "Dec 6", "Dec 8", "Dec 9"]
     y-axis "Merged PRs" 0 --> 15
-    line [0, 2, 3, 4, 8, 10, 11, 12]
+    line [0, 2, 4, 6, 10, 10, 12, 12]
 ```
 
 ### Merged
@@ -171,7 +171,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
 | processing/p5.js-web-editor | [fix(upload): only show size limit error for limit 403s](https://github.com/processing/p5.js-web-editor/pull/4476) | Dec 6 |
-| processing/p5.js-web-editor | [feat(collections): use in-app modal to confirm collection deletion](https://github.com/processing/p5.js-web-editor/pull/4475) | Dec 6 |
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
 | 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
