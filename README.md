@@ -179,7 +179,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | apache/camel-k | [docs(ingress): document cert-manager configuration](https://github.com/apache/camel-k/pull/7026) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
-| projectcalico/calico | [fix(bgppeer): validate ttlSecurity range in v3 CRD](https://github.com/projectcalico/calico/pull/14924) | Dec 10 |
 | UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
 | super-productivity/super-productivity | [fix(gitlab): map issue description to task notes](https://github.com/super-productivity/super-productivity/pull/12397) | Dec 9 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
