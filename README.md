@@ -165,6 +165,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| projectcalico/calico | [fix(bgppeer): validate ttlSecurity range in v3 CRD](https://github.com/projectcalico/calico/pull/14924) | Dec 10 |
 | apache/airflow | [feat(ui): add default Dag view to user settings](https://github.com/apache/airflow/pull/78584) | Dec 10 |
 | UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
 | super-productivity/super-productivity | [fix(gitlab): map issue description to task notes](https://github.com/super-productivity/super-productivity/pull/12397) | Dec 9 |
