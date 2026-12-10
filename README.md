@@ -176,6 +176,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| apache/airflow | [feat(databricks): add DatabricksRepairFailedOperator](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | apache/camel-k | [docs(ingress): document cert-manager configuration](https://github.com/apache/camel-k/pull/7026) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
