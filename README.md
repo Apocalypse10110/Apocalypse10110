@@ -165,6 +165,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| apache/camel-k | [docs(keda): sort automatically discovered scalers alphabetically](https://github.com/apache/camel-k/pull/7025) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
 | projectcalico/calico | [fix(bgppeer): validate ttlSecurity range in v3 CRD](https://github.com/projectcalico/calico/pull/14924) | Dec 10 |
 | UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
