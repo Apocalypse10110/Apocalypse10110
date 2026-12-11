@@ -8,14 +8,14 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **14** | **12** | Python, Go, TypeScript, JavaScript | **24.7 hours** | **103k** |
+| **15** | **13** | Python, TypeScript, Go, JavaScript | **26.2 hours** | **127.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Documentation" : 6
     "Code improvement" : 5
-    "Bug fix" : 2
+    "Bug fix" : 3
     "Project metadata" : 1
 ```
 
@@ -23,11 +23,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11"]
-    y-axis "Merged PRs" 0 --> 17
-    line [2, 3, 4, 8, 10, 11, 12, 14]
+    y-axis "Merged PRs" 0 --> 18
+    line [2, 3, 4, 8, 10, 11, 12, 15]
 ```
 
 ### Merged
+
+#### super-productivity/super-productivity: Map issue description to task notes
+Merged Dec 11, 2026 · [PR #12397](https://github.com/super-productivity/super-productivity/pull/12397)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | TypeScript | +3 / -0 lines, 1 file | 3 days |
+
+**What was wrong:** GitLab issue descriptions were never shown in tasks. The plugin returned the description as `body` but declared no field mapping, so the host never copied it into the task notes.  
+**What I changed:** I added `fieldMappings: [textMapping('notes', 'body', 'off')]` to the GitLab issue provider in `plugin.ts` (+3 lines), matching the GitHub provider. I did not run the test suite or add a test, so the change has not been verified by running it.  
+**What I learned:** I learned that the host only copies a provider's returned fields into task properties when a field mapping declares them, so returning a value from the plugin is not enough on its own.
 
 #### apache/camel-k: Document cert-manager configuration
 Merged Dec 11, 2026 · [PR #7026](https://github.com/apache/camel-k/pull/7026) · fixes [#7023](https://github.com/apache/camel-k/issues/7023)
@@ -187,11 +198,11 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| elmohq/elmo | [chore: stop exporting file-local helpers and drop unused schema](https://github.com/elmohq/elmo/pull/1362) | Dec 11 |
 | apache/airflow | [feat(databricks): add DatabricksRepairFailedOperator](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
 | UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
-| super-productivity/super-productivity | [fix(gitlab): map issue description to task notes](https://github.com/super-productivity/super-productivity/pull/12397) | Dec 9 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
