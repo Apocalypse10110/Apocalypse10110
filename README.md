@@ -8,13 +8,13 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **15** | **13** | Python, TypeScript, Go, JavaScript | **26.2 hours** | **127.6k** |
+| **16** | **13** | Python, TypeScript, Go, JavaScript | **24.7 hours** | **127.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
+    "Code improvement" : 6
     "Documentation" : 6
-    "Code improvement" : 5
     "Bug fix" : 3
     "Project metadata" : 1
 ```
@@ -23,11 +23,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11"]
-    y-axis "Merged PRs" 0 --> 18
-    line [2, 3, 4, 8, 10, 11, 12, 15]
+    y-axis "Merged PRs" 0 --> 20
+    line [2, 3, 4, 8, 10, 11, 12, 16]
 ```
 
 ### Merged
+
+#### elmohq/elmo: Stop exporting file-local helpers and drop unused schema
+Merged Dec 11, 2026 · [PR #1362](https://github.com/elmohq/elmo/pull/1362) · fixes [#1361](https://github.com/elmohq/elmo/issues/1361)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | TypeScript | +5 / -7 lines, 6 files | 7.5 hours |
+
+**What was wrong:** Five helpers in the web and worker apps were marked `export` even though no file outside their own module imported them, and `calendarDateSchema` in `lookback.ts` had no callers. The extra exports made these look like shared API and showed up as unused exports in `pnpm knip`.  
+**What I changed:** I removed the `export` keyword from the five helpers and deleted `calendarDateSchema` from `lookback.ts`, keeping `isCalendarDate` because it is still used in that file. I checked by reading the code that `z` and `isCalendarDate` remain referenced in `lookback.ts`. I did not run lint, knip, typecheck, or the test suite, so formatting and build status are unverified.  
+**What I learned:** I learned that in this repo, an `export` on a helper with no importers outside its file is what `pnpm knip` reports as an unused export, so removing the keyword clears the finding without changing runtime behaviour. I also learned to check for remaining references in the same file before deleting a schema, since `z` is still needed there after the removal.
 
 #### super-productivity/super-productivity: Map issue description to task notes
 Merged Dec 11, 2026 · [PR #12397](https://github.com/super-productivity/super-productivity/pull/12397)
@@ -198,7 +209,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| elmohq/elmo | [chore: stop exporting file-local helpers and drop unused schema](https://github.com/elmohq/elmo/pull/1362) | Dec 11 |
 | apache/airflow | [feat(databricks): add DatabricksRepairFailedOperator](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
