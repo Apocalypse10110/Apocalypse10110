@@ -4,30 +4,41 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 11, 2026*
+*Updated December 12, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **16** | **13** | Python, TypeScript, Go, JavaScript | **24.7 hours** | **127.6k** |
+| **17** | **14** | TypeScript, Python, Go, JavaScript | **26.2 hours** | **170.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 6
     "Documentation" : 6
-    "Bug fix" : 3
+    "Bug fix" : 4
     "Project metadata" : 1
 ```
 
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11"]
-    y-axis "Merged PRs" 0 --> 20
-    line [2, 3, 4, 8, 10, 11, 12, 16]
+    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 12"]
+    y-axis "Merged PRs" 0 --> 21
+    line [2, 3, 4, 8, 10, 11, 12, 16, 17]
 ```
 
 ### Merged
+
+#### lfnovo/open-notebook: Stop retrying when provider quota is exhausted
+Merged Dec 12, 2026 · [PR #1662](https://github.com/lfnovo/open-notebook/pull/1662) · fixes [#1660](https://github.com/lfnovo/open-notebook/issues/1660)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | TypeScript | +294 / -0 lines, 7 files | 13 days |
+
+**What was wrong:** When an OpenAI account had no credit, the API returned a 429 with `insufficient_quota`, and the error classifier treated it as a `RateLimitError`. Background commands retried `process_source` up to 15 times, which blocked the queue.  
+**What I changed:** I added `QuotaExceededError` and a classifier rule, placed before the rate-limit rule, for `insufficient_quota`, no-credit messages, and explicit exhaustion codes. I added the error to `stop_on` for `process_source`, `run_transformation`, and the embedding retry config, and `generate_embeddings` now raises it unwrapped. `tests/test_quota_no_retry.py` checks that quota errors are attempted once, that plain 429s are still retried, and that Gemini's per-minute 429 stays retryable.  
+**What I learned:** I learned that Gemini's per-minute 429 uses the same "exceeded your current quota" sentence as a real billing exhaustion, so matching that phrase would stop retries that should continue. I matched on provider error codes and explicit exhaustion phrases instead.
 
 #### elmohq/elmo: Stop exporting file-local helpers and drop unused schema
 Merged Dec 11, 2026 · [PR #1362](https://github.com/elmohq/elmo/pull/1362) · fixes [#1361](https://github.com/elmohq/elmo/issues/1361)
@@ -209,7 +220,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| apache/airflow | [feat(databricks): add DatabricksRepairFailedOperator](https://github.com/apache/airflow/pull/78664) | Dec 10 |
+| apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
 | UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
@@ -222,7 +233,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
 | generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
-| lfnovo/open-notebook | [fix(errors): stop retrying when provider quota is exhausted](https://github.com/lfnovo/open-notebook/pull/1662) | Nov 30 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
 | nextcloud/spreed | [fix(call): show leave call button to guests in voice rooms](https://github.com/nextcloud/spreed/pull/20556) | Nov 29 |
