@@ -4,16 +4,16 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 12, 2026*
+*Updated December 13, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **17** | **14** | TypeScript, Python, Go, JavaScript | **26.2 hours** | **170.9k** |
+| **18** | **15** | Python, TypeScript, Go, JavaScript | **24.7 hours** | **186.3k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 6
+    "Code improvement" : 7
     "Documentation" : 6
     "Bug fix" : 4
     "Project metadata" : 1
@@ -22,12 +22,20 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 12"]
-    y-axis "Merged PRs" 0 --> 21
-    line [2, 3, 4, 8, 10, 11, 12, 16, 17]
+    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13"]
+    y-axis "Merged PRs" 0 --> 22
+    line [2, 3, 4, 8, 10, 11, 12, 16, 18]
 ```
 
 ### Merged
+
+#### scipy/scipy: Remove array_like from factorialk order parameter
+Merged Dec 13, 2026 · [PR #27155](https://github.com/scipy/scipy/pull/27155) · fixes [#27142](https://github.com/scipy/scipy/issues/27142)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +3 / -2 lines, 1 file | 8.3 hours |
+
 
 #### lfnovo/open-notebook: Stop retrying when provider quota is exhausted
 Merged Dec 12, 2026 · [PR #1662](https://github.com/lfnovo/open-notebook/pull/1662) · fixes [#1660](https://github.com/lfnovo/open-notebook/issues/1660)
@@ -220,7 +228,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| scipy/scipy | [DOC: remove array_like from factorialk order parameter](https://github.com/scipy/scipy/pull/27155) | Dec 13 |
+| statsmodels/statsmodels | [docs: fix inline literal markup in upcoming_changes README](https://github.com/statsmodels/statsmodels/pull/11936) | Dec 13 |
 | jaegertracing/jaeger-ui | [fix(release): drop --verbose from changelog target](https://github.com/jaegertracing/jaeger-ui/pull/5011) | Dec 13 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
