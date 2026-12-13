@@ -8,12 +8,12 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **18** | **15** | Python, TypeScript, Go, JavaScript | **24.7 hours** | **186.3k** |
+| **19** | **16** | Python, TypeScript, Go, JavaScript | **23.1 hours** | **198.2k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 7
+    "Code improvement" : 8
     "Documentation" : 6
     "Bug fix" : 4
     "Project metadata" : 1
@@ -23,11 +23,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13"]
-    y-axis "Merged PRs" 0 --> 22
-    line [2, 3, 4, 8, 10, 11, 12, 16, 18]
+    y-axis "Merged PRs" 0 --> 23
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19]
 ```
 
 ### Merged
+
+#### statsmodels/statsmodels: Fix inline literal markup in upcoming_changes README
+Merged Dec 13, 2026 · [PR #11936](https://github.com/statsmodels/statsmodels/pull/11936) · fixes [#11918](https://github.com/statsmodels/statsmodels/issues/11918)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +0 / -0 lines, 0 files | 8.1 hours |
+
+**What was wrong:** The Content section of `docs/upcoming_changes/README.rst` rendered part of its sentence as inline code. The inline literal ended with three backticks, which reStructuredText does not accept as an end-string, so the literal ran into the text that followed.  
+**What I changed:** I separated the closing delimiter with a space so the literal reads ``:pr:`<pr number>` ``, keeping the same literal text while ending it correctly. I checked the rendering by reading the RST markup only, because the docs were not built in this environment.  
+**What I learned:** I learned that an RST inline literal closes only on a double backtick, and a run of three backticks does not end it, so the literal carries on into the surrounding prose. I also learned that a docs-only fix like this can be verified by reading the markup when a local build is not available.
 
 #### scipy/scipy: Remove array_like from factorialk order parameter
 Merged Dec 13, 2026 · [PR #27155](https://github.com/scipy/scipy/pull/27155) · fixes [#27142](https://github.com/scipy/scipy/issues/27142)
@@ -36,6 +47,9 @@ Merged Dec 13, 2026 · [PR #27155](https://github.com/scipy/scipy/pull/27155) ·
 |---|---|---|---|
 | Code improvement | Python | +3 / -2 lines, 1 file | 8.3 hours |
 
+**What was wrong:** The docstring for `scipy.special.factorialk` said the `k` parameter accepted an array-like of orders, but the implementation only accepts a scalar, so passing a list raised `ValueError`.  
+**What I changed:** I removed "or array_like thereof" from the `k` description in `scipy/special/_basic.py`, changed the type to int or float or complex, and stated that the order must be a scalar, keeping the existing `extend='complex'` note. This is a docs-only change, and I did not run the test suite on it.  
+**What I learned:** I learned that a SciPy docstring's parameter type is the public contract, so it has to match what the function actually accepts. I checked the implementation before deciding which side of this mismatch to correct.
 
 #### lfnovo/open-notebook: Stop retrying when provider quota is exhausted
 Merged Dec 12, 2026 · [PR #1662](https://github.com/lfnovo/open-notebook/pull/1662) · fixes [#1660](https://github.com/lfnovo/open-notebook/issues/1660)
@@ -228,7 +242,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| statsmodels/statsmodels | [docs: fix inline literal markup in upcoming_changes README](https://github.com/statsmodels/statsmodels/pull/11936) | Dec 13 |
 | jaegertracing/jaeger-ui | [fix(release): drop --verbose from changelog target](https://github.com/jaegertracing/jaeger-ui/pull/5011) | Dec 13 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
