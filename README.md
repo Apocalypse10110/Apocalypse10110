@@ -220,6 +220,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| scipy/scipy | [DOC: remove array_like from factorialk order parameter](https://github.com/scipy/scipy/pull/27155) | Dec 13 |
 | jaegertracing/jaeger-ui | [fix(release): drop --verbose from changelog target](https://github.com/jaegertracing/jaeger-ui/pull/5011) | Dec 13 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
