@@ -4,16 +4,16 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 13, 2026*
+*Updated December 14, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **19** | **16** | Python, TypeScript, Go, JavaScript | **23.1 hours** | **198.4k** |
+| **20** | **16** | Python, TypeScript, Go, JavaScript | **24.7 hours** | **198.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 8
+    "Code improvement" : 9
     "Documentation" : 6
     "Bug fix" : 4
     "Project metadata" : 1
@@ -22,12 +22,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13"]
-    y-axis "Merged PRs" 0 --> 23
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19]
+    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 14"]
+    y-axis "Merged PRs" 0 --> 24
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 20]
 ```
 
 ### Merged
+
+#### generative-computing/mellea: Add instruction to aLora stembolts io.yaml
+Merged Dec 14, 2026 · [PR #1889](https://github.com/generative-computing/mellea/pull/1889)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +4 / -0 lines, 1 file | 13 days |
+
+**What was wrong:** The `stembolts` aLoRA example failed with `AloraActivationError` because `docs/examples/aLora/io.yaml` had no `instruction:` field. The invocation sequence `<|start_of_role|>check_requirement<|end_of_role|>` therefore never reached the prompt, and the activation guard refused the call.  
+**What I changed:** I added an `instruction:` field containing that invocation sequence to `docs/examples/aLora/io.yaml` (+4 lines), matching the default `invocation_prompt` in `cli/alora/train.py`. I checked the diff by reading it against `train.py`. I did not run the example or the test suite.  
+**What I learned:** I learned that the aLoRA activation guard checks the prompt for the invocation sequence taken from the adapter's `io.yaml` `instruction:` field. A missing field causes the call to fail with `AloraActivationError`.
 
 #### statsmodels/statsmodels: Fix inline literal markup in upcoming_changes README
 Merged Dec 13, 2026 · [PR #11936](https://github.com/statsmodels/statsmodels/pull/11936) · fixes [#11918](https://github.com/statsmodels/statsmodels/issues/11918)
@@ -254,7 +265,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
 | 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
-| generative-computing/mellea | [docs(examples): add instruction to aLora stembolts io.yaml](https://github.com/generative-computing/mellea/pull/1889) | Dec 1 |
 | pwndbg/pwndbg | [feat(gdb): add $heap and $stack convenience variables](https://github.com/pwndbg/pwndbg/pull/4335) | Dec 1 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
