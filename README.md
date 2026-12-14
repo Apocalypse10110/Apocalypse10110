@@ -8,14 +8,14 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **20** | **16** | Python, TypeScript, Go, JavaScript | **24.7 hours** | **198.7k** |
+| **21** | **17** | Python, TypeScript, Go, JavaScript | **26.2 hours** | **202.2k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 9
     "Documentation" : 6
-    "Bug fix" : 4
+    "Bug fix" : 5
     "Project metadata" : 1
 ```
 
@@ -23,11 +23,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 14"]
-    y-axis "Merged PRs" 0 --> 24
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 20]
+    y-axis "Merged PRs" 0 --> 26
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21]
 ```
 
 ### Merged
+
+#### UKGovernmentBEIS/inspect_ai: Keep csv_dataset name instead of last column
+Merged Dec 14, 2026 · [PR #7233](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) · fixes [#6432](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6432)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | Python | +13 / -6 lines, 2 files | 6 days |
+
+**What was wrong:** csv_dataset() and file_dataset() on .csv files ignored an explicit name= and the default file stem, and named the dataset after the last CSV column header. A duplicate-column check reused the parameter name `name` as its loop variable, which overwrote the parameter before the later fallback read it.  
+**What I changed:** I renamed the loop variable to `column` in src/inspect_ai/dataset/_sources/csv.py so the `name` parameter keeps its value, and I added a regression test in tests/dataset/test_dataset.py covering an explicit name and the default file stem.  
+**What I learned:** I learned that a Python loop variable lives in the enclosing function's scope, so reusing a parameter name in a loop silently overwrites that parameter. I now check for shadowed names when a value changes unexpectedly before a later fallback.
 
 #### generative-computing/mellea: Add instruction to aLora stembolts io.yaml
 Merged Dec 14, 2026 · [PR #1889](https://github.com/generative-computing/mellea/pull/1889)
@@ -257,7 +268,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
-| UKGovernmentBEIS/inspect_ai | [fix(dataset): keep csv_dataset name instead of last column](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) | Dec 9 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
