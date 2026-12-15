@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **21** | **17** | Python, TypeScript, Go, JavaScript | **26.2 hours** | **202.2k** |
+| **21** | **17** | Python, TypeScript, Go, JavaScript | **26.2 hours** | **202.3k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -264,6 +264,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| radius-project/radius | [feat(cli): add --context flag to kubernetes install commands](https://github.com/radius-project/radius/pull/14245) | Dec 15 |
 | beetbox/beets | [docs(permissions): describe scope and failure behaviour](https://github.com/beetbox/beets/pull/7260) | Dec 11 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
