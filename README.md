@@ -264,6 +264,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
 | external-secrets/external-secrets | [fix(vault): use IAM auth for default GCP credentials](https://github.com/external-secrets/external-secrets/pull/7458) | Dec 16 |
 | devopness/devopness | [fix(web): handle invalid JSON in persisted localStorage values](https://github.com/devopness/devopness/pull/4087) | Dec 16 |
