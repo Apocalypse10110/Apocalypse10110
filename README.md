@@ -4,17 +4,17 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 15, 2026*
+*Updated December 16, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **21** | **17** | Python, TypeScript, Go, JavaScript | **26.2 hours** | **202.6k** |
+| **22** | **18** | Python, TypeScript, Go, JavaScript | **29.2 hours** | **219k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 9
-    "Documentation" : 6
+    "Documentation" : 7
     "Bug fix" : 5
     "Project metadata" : 1
 ```
@@ -22,12 +22,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15"]
-    y-axis "Merged PRs" 0 --> 26
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21]
+    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15", "Dec 16"]
+    y-axis "Merged PRs" 0 --> 27
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 22]
 ```
 
 ### Merged
+
+#### beetbox/beets: Describe scope and failure behaviour
+Merged Dec 16, 2026 · [PR #7260](https://github.com/beetbox/beets/pull/7260) · fixes [#6477](https://github.com/beetbox/beets/issues/6477)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | Python | +13 / -0 lines, 2 files | 5 days |
+
+**What was wrong:** The permissions plugin documentation did not say that a failed permission change only logs a warning and that the import continues, or which paths the plugin changes. Users who saw a `could not set permissions` warning on network shares, as in issue #6477, had no reference for whether it mattered.  
+**What I changed:** I added a short section to docs/plugins/permissions.rst covering the failure behaviour and the paths affected, plus an entry in docs/changelog.rst. No code changed, and no tests were run because this is a docs-only change; I checked the diff by reading it before opening the pull request.  
+**What I learned:** I learned that the permissions plugin treats a rejected chmod-style change as a logged warning rather than an error, so the import keeps running. That makes the warning informational, not a sign that the import failed.
 
 #### UKGovernmentBEIS/inspect_ai: Keep csv_dataset name instead of last column
 Merged Dec 14, 2026 · [PR #7233](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7233) · fixes [#6432](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6432)
@@ -267,12 +278,10 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
 | external-secrets/external-secrets | [fix(vault): use IAM auth for default GCP credentials](https://github.com/external-secrets/external-secrets/pull/7458) | Dec 16 |
-| devopness/devopness | [fix(web): handle invalid JSON in persisted localStorage values](https://github.com/devopness/devopness/pull/4087) | Dec 16 |
 | radius-project/radius | [feat(cli): add --context flag to kubernetes install commands](https://github.com/radius-project/radius/pull/14245) | Dec 15 |
-| beetbox/beets | [docs(permissions): describe scope and failure behaviour](https://github.com/beetbox/beets/pull/7260) | Dec 11 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
-| microsoft/PyRIT | [feat(promptgen): add AutoDANGenerator genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
+| microsoft/PyRIT | [FEAT: Add AutoDAN genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
