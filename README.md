@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **22** | **18** | Python, TypeScript, Go, JavaScript | **29.2 hours** | **219k** |
+| **23** | **19** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **224.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -16,6 +16,7 @@ pie title Merged contributions by type
     "Code improvement" : 9
     "Documentation" : 7
     "Bug fix" : 5
+    "Feature" : 1
     "Project metadata" : 1
 ```
 
@@ -28,6 +29,17 @@ xychart-beta
 ```
 
 ### Merged
+
+#### microsoft/PyRIT: Add AutoDAN genetic template search
+Merged Dec 17, 2026 · [PR #5110](https://github.com/microsoft/PyRIT/pull/5110) · fixes [#5107](https://github.com/microsoft/PyRIT/issues/5107)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Python | +990 / -1 lines, 7 files | 7 days |
+
+**What was wrong:** PyRIT did not include a genetic search for jailbreak templates, which issue #5107 requested, modeled on AutoDAN-GA and garak's AutoDAN probe. Users had no built-in way to evolve candidate templates against a black-box target.  
+**What I changed:** I added an experimental AutoDANGenerator in pyrit/executor/promptgen/autodan.py with elite retention, roulette selection, sentence crossover, an optional mutation converter, and a search scorer. I also added unit tests, a runnable example in the prompt-generator guide, and the AutoDAN citation. I could not run the tests or the example, so this work is unverified.  
+**What I learned:** I learned that PyRIT's templates use native {{ prompt }} placeholders, while the AutoDAN paper uses [REPLACE] markers, so the generator has to map between the two formats. Working out that mapping showed me how PyRIT's prompt templating fits into its executor modules.
 
 #### beetbox/beets: Describe scope and failure behaviour
 Merged Dec 16, 2026 · [PR #7260](https://github.com/beetbox/beets/pull/7260) · fixes [#6477](https://github.com/beetbox/beets/issues/6477)
@@ -281,7 +293,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | radius-project/radius | [feat(cli): add --context flag to kubernetes install commands](https://github.com/radius-project/radius/pull/14245) | Dec 15 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
-| microsoft/PyRIT | [FEAT: Add AutoDAN genetic template search](https://github.com/microsoft/PyRIT/pull/5110) | Dec 10 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
