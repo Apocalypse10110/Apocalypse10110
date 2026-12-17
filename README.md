@@ -8,12 +8,12 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **23** | **19** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **224.6k** |
+| **24** | **20** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **225.3k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 9
+    "Code improvement" : 10
     "Documentation" : 7
     "Bug fix" : 5
     "Feature" : 1
@@ -24,11 +24,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15", "Dec 17"]
-    y-axis "Merged PRs" 0 --> 28
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 23]
+    y-axis "Merged PRs" 0 --> 29
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 24]
 ```
 
 ### Merged
+
+#### catalyst-cooperative/pudl: Add Sierra Club citation to PUDL citations
+Merged Dec 17, 2026 · [PR #5847](https://github.com/catalyst-cooperative/pudl/pull/5847) · fixes [#5846](https://github.com/catalyst-cooperative/pudl/issues/5846)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +11 / -0 lines, 1 file | 7 days |
+
+**What was wrong:** The Citations & Media page did not list the Sierra Club article "Artificial Intelligence, Real Pollution", which issue #5846 asked us to add. The page is generated from docs/pudl_citations.bib, so the article had no entry there.  
+**What I changed:** I added an 11-line @misc entry for the article to docs/pudl_citations.bib, using the key sierra_club_artificial_nodate because no publication date was available. I did not run the test suite or build the docs, so the entry has not been checked on the rendered page. The title and publisher were taken from the issue URL without opening the article, and the reviewer should confirm them.  
+**What I learned:** I learned that PUDL's Citations & Media page is generated from docs/pudl_citations.bib, so a citation is added by editing the BibTeX file and rebuilding the docs rather than by editing the page itself. I also learned that the project uses BibTeX citation keys that encode the source and year, with "nodate" as the placeholder when no date is known.
 
 #### microsoft/PyRIT: Add AutoDAN genetic template search
 Merged Dec 17, 2026 · [PR #5110](https://github.com/microsoft/PyRIT/pull/5110) · fixes [#5107](https://github.com/microsoft/PyRIT/issues/5107)
@@ -291,7 +302,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
 | radius-project/radius | [feat(cli): add --context flag to kubernetes install commands](https://github.com/radius-project/radius/pull/14245) | Dec 15 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
-| catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
