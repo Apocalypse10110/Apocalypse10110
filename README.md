@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **24** | **20** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **225.3k** |
+| **25** | **21** | Python, TypeScript, Go, JavaScript | **39.5 hours** | **227k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -16,7 +16,7 @@ pie title Merged contributions by type
     "Code improvement" : 10
     "Documentation" : 7
     "Bug fix" : 5
-    "Feature" : 1
+    "Feature" : 2
     "Project metadata" : 1
 ```
 
@@ -24,11 +24,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15", "Dec 17"]
-    y-axis "Merged PRs" 0 --> 29
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 24]
+    y-axis "Merged PRs" 0 --> 30
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 25]
 ```
 
 ### Merged
+
+#### radius-project/radius: Add --context flag to kubernetes install commands
+Merged Dec 17, 2026 · [PR #14245](https://github.com/radius-project/radius/pull/14245) · fixes [#14061](https://github.com/radius-project/radius/issues/14061)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Go | +8 / -5 lines, 5 files | 3 days |
+
+**What was wrong:** The same setting had two flag names across `rad install`, `uninstall`, `upgrade`, and `rollback kubernetes`: `--kubecontext` there, while `kubectl` and `rad workspace create kubernetes` use `--context`. Install and uninstall examples and the retry command also used `--kubecontext`.  
+**What I changed:** Added `--context` with shorthand `-c` through the shared flag helper in `commonflags/flags.go`, and kept `--kubecontext` as a deprecated alias bound to the same variable. Updated the install and uninstall examples and the generated retry command, then ran the Go tests for the install, uninstall, upgrade, and rollback packages, which passed in a sandbox. I did not run the CLI by hand, and the error hints in `pkg/cli/helm` and `kubeconfig.go` and the docs are still unchanged.  
+**What I learned:** I learned that these four commands take their kubernetes context flag from one shared helper in `commonflags/flags.go`, so a change there applies to all of them at once. I also learned that Cobra can bind two flag names to the same variable and mark the old name deprecated so it prints a notice.
 
 #### catalyst-cooperative/pudl: Add Sierra Club citation to PUDL citations
 Merged Dec 17, 2026 · [PR #5847](https://github.com/catalyst-cooperative/pudl/pull/5847) · fixes [#5846](https://github.com/catalyst-cooperative/pudl/issues/5846)
@@ -300,7 +311,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 |---|---|---|
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
-| radius-project/radius | [feat(cli): add --context flag to kubernetes install commands](https://github.com/radius-project/radius/pull/14245) | Dec 15 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
 | envoyproxy/gateway | [fix(xds): enable Maglev locality weighting for PreferLocal](https://github.com/envoyproxy/gateway/pull/10829) | Dec 7 |
