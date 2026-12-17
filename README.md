@@ -4,7 +4,7 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 16, 2026*
+*Updated December 17, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
@@ -23,9 +23,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15", "Dec 16"]
-    y-axis "Merged PRs" 0 --> 27
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 22]
+    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15", "Dec 17"]
+    y-axis "Merged PRs" 0 --> 28
+    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 23]
 ```
 
 ### Merged
@@ -289,7 +289,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 |---|---|---|
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
-| external-secrets/external-secrets | [fix(vault): use IAM auth for default GCP credentials](https://github.com/external-secrets/external-secrets/pull/7458) | Dec 16 |
 | radius-project/radius | [feat(cli): add --context flag to kubernetes install commands](https://github.com/radius-project/radius/pull/14245) | Dec 15 |
 | apache/airflow | [Add DatabricksRepairFailedOperator to repair failed workflow runs](https://github.com/apache/airflow/pull/78664) | Dec 10 |
 | catalyst-cooperative/pudl | [docs: add Sierra Club citation to PUDL citations](https://github.com/catalyst-cooperative/pudl/pull/5847) | Dec 10 |
