@@ -4,11 +4,11 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 19, 2026*
+*Updated December 20, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **25** | **21** | Python, TypeScript, Go, JavaScript | **39.5 hours** | **227.5k** |
+| **25** | **21** | Python, TypeScript, Go, JavaScript | **39.5 hours** | **227.7k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -23,9 +23,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 29", "Dec 1", "Dec 3", "Dec 5", "Dec 7", "Dec 9", "Dec 11", "Dec 13", "Dec 15", "Dec 17", "Dec 19"]
+    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 20"]
     y-axis "Merged PRs" 0 --> 30
-    line [2, 3, 4, 8, 10, 11, 12, 16, 19, 21, 25, 25]
+    line [2, 4, 8, 10, 12, 17, 21, 25, 25]
 ```
 
 ### Merged
@@ -309,6 +309,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
 | microsoft/PyRIT | [FEAT: Add compute_paired_success_rate_difference analytics function](https://github.com/microsoft/PyRIT/pull/5408) | Dec 20 |
 | catalyst-cooperative/pudl | [fix(dbt): drop duplicate subcomponent in rus12 operations test](https://github.com/catalyst-cooperative/pudl/pull/5868) | Dec 18 |
