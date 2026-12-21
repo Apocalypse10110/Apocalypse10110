@@ -309,6 +309,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| msoedov/agentic_security | [feat(stenography): add arabic_presentation_forms transform](https://github.com/msoedov/agentic_security/pull/558) | Dec 21 |
 | msoedov/agentic_security | [feat(probe_data): add layered transform to stenography functions](https://github.com/msoedov/agentic_security/pull/556) | Dec 21 |
 | msoedov/agentic_security | [feat(report): add SARIF 2.1.0 output with --sarif](https://github.com/msoedov/agentic_security/pull/552) | Dec 21 |
 | d2lang/d2 | [feat(d2compiler): support numbered connection icons](https://github.com/d2lang/d2/pull/3515) | Dec 21 |
