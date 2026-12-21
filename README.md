@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **26** | **22** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **230k** |
+| **27** | **22** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **230k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -16,7 +16,7 @@ pie title Merged contributions by type
     "Code improvement" : 10
     "Documentation" : 7
     "Bug fix" : 5
-    "Feature" : 3
+    "Feature" : 4
     "Project metadata" : 1
 ```
 
@@ -24,11 +24,19 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21"]
-    y-axis "Merged PRs" 0 --> 32
-    line [2, 4, 8, 10, 12, 17, 21, 25, 26]
+    y-axis "Merged PRs" 0 --> 33
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27]
 ```
 
 ### Merged
+
+#### msoedov/agentic_security: Add layered transform to stenography functions
+Merged Dec 21, 2026 · [PR #556](https://github.com/msoedov/agentic_security/pull/556) · fixes [#545](https://github.com/msoedov/agentic_security/issues/545)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Python | +28 / -0 lines, 4 files | 3.1 hours |
+
 
 #### msoedov/agentic_security: Add arabic_presentation_forms transform
 Merged Dec 21, 2026 · [PR #558](https://github.com/msoedov/agentic_security/pull/558) · fixes [#544](https://github.com/msoedov/agentic_security/issues/544)
@@ -320,7 +328,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| msoedov/agentic_security | [feat(probe_data): add layered transform to stenography functions](https://github.com/msoedov/agentic_security/pull/556) | Dec 21 |
 | msoedov/agentic_security | [feat(report): add SARIF 2.1.0 output with --sarif](https://github.com/msoedov/agentic_security/pull/552) | Dec 21 |
 | d2lang/d2 | [feat(d2compiler): support numbered connection icons](https://github.com/d2lang/d2/pull/3515) | Dec 21 |
 | open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
