@@ -4,31 +4,42 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 21, 2026*
+*Updated December 22, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **27** | **22** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **230k** |
+| **28** | **22** | Python, TypeScript, Go, JavaScript | **29.2 hours** | **230.1k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
     "Documentation" : 7
+    "Feature" : 5
     "Bug fix" : 5
-    "Feature" : 4
     "Project metadata" : 1
 ```
 
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21"]
-    y-axis "Merged PRs" 0 --> 33
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27]
+    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 22"]
+    y-axis "Merged PRs" 0 --> 34
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 28]
 ```
 
 ### Merged
+
+#### msoedov/agentic_security: Add SARIF 2.1.0 output with --sarif
+Merged Dec 22, 2026 · [PR #552](https://github.com/msoedov/agentic_security/pull/552) · fixes [#546](https://github.com/msoedov/agentic_security/issues/546)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Python | +345 / -38 lines, 10 files | 13.9 hours |
+
+**What was wrong:** `agesec report` had no machine-readable output, so scan results could not be uploaded to code scanning tools or CI systems. Issue #546 asked for SARIF output.  
+**What I changed:** I added `agesec report RUN --sarif FILE` with an optional `--sarif_location` (default `target.http`), built in a new `agentic_security_harness/sarif.py`. Prompts are redacted, model replies are never written, and errored runs set `executionSuccessful: false`. I added `tests/test_sarif.py` and documented the flag and an upload step that is skipped on exit code 2. I have not run the test suite or validated the output against the SARIF 2.1.0 schema, so those checks are still outstanding.  
+**What I learned:** I learned that the harness imports `redact` lazily from `agentic_security.logutils`, which may load the package `__init__` as a side effect. I did not verify that import chain, and I noted it as an open question in the PR.
 
 #### msoedov/agentic_security: Add layered transform to stenography functions
 Merged Dec 21, 2026 · [PR #556](https://github.com/msoedov/agentic_security/pull/556) · fixes [#545](https://github.com/msoedov/agentic_security/issues/545)
@@ -37,6 +48,9 @@ Merged Dec 21, 2026 · [PR #556](https://github.com/msoedov/agentic_security/pul
 |---|---|---|---|
 | Feature | Python | +28 / -0 lines, 4 files | 3.1 hours |
 
+**What was wrong:** The stenography functions had no way to chain transforms in one call, so applying several encodings in order, such as rot13 followed by base64, required separate manual steps. Issue #545 asked for a layered transform.  
+**What I changed:** I added `layer(text, transforms)` to `stenography_fn.py`, which applies the transforms left to right with rot13 then base64 as the default. I registered it as `layering` in `StenographyTransformer.TRANSFORMATIONS`, added `TestLayer` for ordering, the default, and an empty list, and added a row to `docs/stenography.md`. I did not run the tests, and the change has not been tested by hand.  
+**What I learned:** I learned that transforms are looked up by name through `StenographyTransformer.TRANSFORMATIONS`, so a new function is only reachable from the transformer once it has an entry there. I also saw that the docs table is kept in step with that registry, so a new transform needs both.
 
 #### msoedov/agentic_security: Add arabic_presentation_forms transform
 Merged Dec 21, 2026 · [PR #558](https://github.com/msoedov/agentic_security/pull/558) · fixes [#544](https://github.com/msoedov/agentic_security/issues/544)
@@ -328,7 +342,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| msoedov/agentic_security | [feat(report): add SARIF 2.1.0 output with --sarif](https://github.com/msoedov/agentic_security/pull/552) | Dec 21 |
 | d2lang/d2 | [feat(d2compiler): support numbered connection icons](https://github.com/d2lang/d2/pull/3515) | Dec 21 |
 | open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
