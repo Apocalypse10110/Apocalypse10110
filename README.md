@@ -8,14 +8,14 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **29** | **23** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **232.5k** |
+| **30** | **23** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **232.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
+    "Bug fix" : 7
     "Documentation" : 7
-    "Bug fix" : 6
     "Feature" : 5
     "Project metadata" : 1
 ```
@@ -24,11 +24,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 22"]
-    y-axis "Merged PRs" 0 --> 35
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 29]
+    y-axis "Merged PRs" 0 --> 36
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 30]
 ```
 
 ### Merged
+
+#### catalyst-cooperative/pudl: Drop duplicate subcomponent in rus12 operations test
+Merged Dec 22, 2026 · [PR #5868](https://github.com/catalyst-cooperative/pudl/pull/5868) · fixes [#5865](https://github.com/catalyst-cooperative/pudl/issues/5865)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | Python | +4 / -6 lines, 3 files | 4 days |
+
+**What was wrong:** The `subcomponents_sum_to_total` tests for `total_net_patronage_capital_or_margins` in `core_rus12__yearly_statement_of_operations` listed `operating_margins` twice, so its value was counted twice in the expected sum. This affected the report month, YTD, and YTD budget tests.  
+**What I changed:** I removed the duplicate `operating_margins` entry from the three tests in both `schema.human.yml` and the generated `schema.yml`, and added a release note. I have not run `dbt_helper validate` or the project tests, so the fix is verified only by reading the diff.  
+**What I learned:** In this repo the dbt test definitions live in two files, the hand-edited `schema.human.yml` and the generated `schema.yml`, and I had to make the same edit in both by hand. I also learned that the `error_if` thresholds on these tests may need retuning once the tests are actually run.
 
 #### nextcloud/spreed: Show leave call button to guests in voice rooms
 Merged Dec 22, 2026 · [PR #20556](https://github.com/nextcloud/spreed/pull/20556)
@@ -357,7 +368,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
 | microsoft/PyRIT | [FEAT: Add compute_paired_success_rate_difference analytics function](https://github.com/microsoft/PyRIT/pull/5408) | Dec 20 |
-| catalyst-cooperative/pudl | [fix(dbt): drop duplicate subcomponent in rus12 operations test](https://github.com/catalyst-cooperative/pudl/pull/5868) | Dec 18 |
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
