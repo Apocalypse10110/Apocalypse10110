@@ -8,15 +8,15 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **28** | **22** | Python, TypeScript, Go, JavaScript | **29.2 hours** | **230.1k** |
+| **29** | **23** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **232.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
     "Documentation" : 7
+    "Bug fix" : 6
     "Feature" : 5
-    "Bug fix" : 5
     "Project metadata" : 1
 ```
 
@@ -24,11 +24,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 22"]
-    y-axis "Merged PRs" 0 --> 34
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 28]
+    y-axis "Merged PRs" 0 --> 35
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 29]
 ```
 
 ### Merged
+
+#### nextcloud/spreed: Show leave call button to guests in voice rooms
+Merged Dec 22, 2026 · [PR #20556](https://github.com/nextcloud/spreed/pull/20556)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | JavaScript | +231 / -7 lines, 8 files | 23 days |
+
+**What was wrong:** Guests in voice rooms could not see the "Leave call" button (issue #18844). BottomBar.vue applied `v-show="!(isVoiceRoom && isGuestActor)"` to CallEndLeaveButton, which hid it for guests.  
+**What I changed:** I removed that condition along with the computed values and imports that only supported it, and added a LeftCallView page with a Rejoin call button for users who have no dashboard to return to. I have not tested this on a live instance, and I did not check whether the hiding was intended for another flow.  
+**What I learned:** I learned that CallEndLeaveButton already routes voice-room leaves to the root page, so the guard in BottomBar.vue was the only thing hiding the button from guests. Checking what a child component already handles before adding a condition in its parent would have shown that.
 
 #### msoedov/agentic_security: Add SARIF 2.1.0 output with --sarif
 Merged Dec 22, 2026 · [PR #552](https://github.com/msoedov/agentic_security/pull/552) · fixes [#546](https://github.com/msoedov/agentic_security/issues/546)
@@ -358,7 +369,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
-| nextcloud/spreed | [fix(call): show leave call button to guests in voice rooms](https://github.com/nextcloud/spreed/pull/20556) | Nov 29 |
 | jupyter-book/mystmd | [docs: remove documentation for deprecated multi-project config](https://github.com/jupyter-book/mystmd/pull/3162) | Nov 29 |
 | vllm-project/vllm-omni | [[Doc] docs(contributing): add worked boundary-change PR handoff exampl](https://github.com/vllm-project/vllm-omni/pull/11337) | Nov 28 |
 | topoteretes/cognee | [docs: Add cognify and search lifecycle diagram (Fixes #6242)](https://github.com/topoteretes/cognee/pull/6886) | Nov 27 |
