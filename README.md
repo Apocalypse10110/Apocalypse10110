@@ -8,13 +8,13 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **30** | **23** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **232.7k** |
+| **31** | **24** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **235.3k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
-    "Bug fix" : 7
+    "Bug fix" : 8
     "Documentation" : 7
     "Feature" : 5
     "Project metadata" : 1
@@ -24,11 +24,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 23"]
-    y-axis "Merged PRs" 0 --> 36
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 30]
+    y-axis "Merged PRs" 0 --> 38
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31]
 ```
 
 ### Merged
+
+#### CrossGL/crosstl: Import spirv_std arch calls with const generics
+Merged Dec 23, 2026 · [PR #5453](https://github.com/CrossGL/crosstl/pull/5453)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | Python | +142 / -6 lines, 6 files | 10.4 hours |
+
+**What was wrong:** The Rust importer kept the const generic arguments of spirv_std::arch calls, such as `control_barrier::<{ Scope::Workgroup as u32 }, ...>()`, in the CrossGL call name. The CrossGL parser then failed on the `as` inside them.  
+**What I changed:** `map_function` now maps the supported arch atomics, barriers, and shader clock calls to CrossGL calls and drops the const arguments. It also swaps the last two arguments of `atomic_compare_exchange` and maps only the barrier scope and semantics combinations CrossGL supports. I added tests for `control_barrier` and the compare-exchange argument order, but I have not run them, and they have not been run since the latest changes.  
+**What I learned:** I learned that spirv_std passes `atomic_compare_exchange` arguments as (ptr, value, comparator), while CrossGL expects the comparator first, so the importer has to reorder the last two arguments. I also learned that the parser fails on const generic arguments because it reads the call name as an expression.
 
 #### catalyst-cooperative/pudl: Drop duplicate subcomponent in rus12 operations test
 Merged Dec 22, 2026 · [PR #5868](https://github.com/catalyst-cooperative/pudl/pull/5868) · fixes [#5865](https://github.com/catalyst-cooperative/pudl/issues/5865)
@@ -364,8 +375,8 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| CrossGL/crosstl | [fix(rust): default format for entry storage image parameters](https://github.com/CrossGL/crosstl/pull/5460) | Dec 23 |
 | CrossGL/crosstl | [feat(mojo): import SIMD shuffle calls as swizzles](https://github.com/CrossGL/crosstl/pull/5454) | Dec 23 |
-| CrossGL/crosstl | [fix(rust): import spirv_std arch calls with const generics](https://github.com/CrossGL/crosstl/pull/5453) | Dec 23 |
 | d2lang/d2 | [feat(d2compiler): support numbered connection icons](https://github.com/d2lang/d2/pull/3515) | Dec 21 |
 | open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
