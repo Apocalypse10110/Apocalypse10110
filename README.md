@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **30** | **23** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **232.5k** |
+| **30** | **23** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **232.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -364,6 +364,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| CrossGL/crosstl | [fix(rust): import spirv_std arch calls with const generics](https://github.com/CrossGL/crosstl/pull/5453) | Dec 23 |
 | d2lang/d2 | [feat(d2compiler): support numbered connection icons](https://github.com/d2lang/d2/pull/3515) | Dec 21 |
 | open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
