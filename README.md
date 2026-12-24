@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **31** | **24** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **235.3k** |
+| **31** | **24** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **235.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -375,6 +375,10 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| msoedov/agentic_security | [feat(scan): add --concurrency option](https://github.com/msoedov/agentic_security/pull/589) | Dec 24 |
+| kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
+| chunkhound/chunkhound | [refactor(db): remove scope stats helpers from providers](https://github.com/chunkhound/chunkhound/pull/742) | Dec 24 |
+| chunkhound/chunkhound | [refactor(config): remove autodoc_cleanup LLM config](https://github.com/chunkhound/chunkhound/pull/741) | Dec 24 |
 | CrossGL/crosstl | [fix(rust): default format for entry storage image parameters](https://github.com/CrossGL/crosstl/pull/5460) | Dec 23 |
 | CrossGL/crosstl | [feat(mojo): import SIMD shuffle calls as swizzles](https://github.com/CrossGL/crosstl/pull/5454) | Dec 23 |
 | d2lang/d2 | [feat(d2compiler): support numbered connection icons](https://github.com/d2lang/d2/pull/3515) | Dec 21 |
