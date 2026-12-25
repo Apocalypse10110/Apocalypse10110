@@ -8,14 +8,14 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **31** | **24** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **235.9k** |
+| **32** | **25** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **237.2k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
+    "Documentation" : 8
     "Bug fix" : 8
-    "Documentation" : 7
     "Feature" : 5
     "Project metadata" : 1
 ```
@@ -29,6 +29,17 @@ xychart-beta
 ```
 
 ### Merged
+
+#### 0xfurai/peekaping: Explain how to reach the API from Docker SQLite setup
+Merged Dec 25, 2026 · [PR #751](https://github.com/0xfurai/peekaping/pull/751) · fixes [#244](https://github.com/0xfurai/peekaping/issues/244)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | Go | +2 / -0 lines, 1 file | 21 days |
+
+**What was wrong:** The Docker + SQLite single-mode guide publishes port 8383 but never says that the same port also serves the API. Readers had no way to find the API base URL or the API reference from the setup instructions.  
+**What I changed:** I added a short paragraph after the first-run step that gives the API base URL (/api/v1/), the API reference page (/docs), and a pointer to the reverse proxy guide before exposing the service publicly. I checked the new links against the existing files in self-hosting/ and the Swagger redirect against apps/server/internal/apitest/http_compat_test.go. I did not run the docs build.  
+**What I learned:** I learned that in single mode the image always listens on 8383, so the docs port has to match the container's listening port, not the port suggested in the issue. I also learned that the Swagger path redirects to the API reference page, which I confirmed in the HTTP compatibility test.
 
 #### CrossGL/crosstl: Import spirv_std arch calls with const generics
 Merged Dec 23, 2026 · [PR #5453](https://github.com/CrossGL/crosstl/pull/5453)
@@ -393,7 +404,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | vllm-project/vllm-omni | [docs(bench): add vllm bench serve example for video generation](https://github.com/vllm-project/vllm-omni/pull/11735) | Dec 6 |
 | processing/p5.js-web-editor | [fix(upload): only show size limit error for limit 403s](https://github.com/processing/p5.js-web-editor/pull/4476) | Dec 6 |
 | hashicorp/terraform-provider-aws | [docs(s3): remove object-only canned ACLs from bucket ACL](https://github.com/hashicorp/terraform-provider-aws/pull/51574) | Dec 4 |
-| 0xfurai/peekaping | [docs: explain how to reach the API from Docker SQLite setup](https://github.com/0xfurai/peekaping/pull/751) | Dec 4 |
 | Syknapse/Contribute-To-This-Project | [fix(css): improve mobile responsiveness](https://github.com/Syknapse/Contribute-To-This-Project/pull/4864) | Dec 1 |
 | dlt-hub/dlt | [docs: add pipeline component overview diagram](https://github.com/dlt-hub/dlt/pull/4715) | Nov 30 |
 | scipy/scipy | [DOC: clarify eigsh tol behaviour on tight eigenvalue clusters](https://github.com/scipy/scipy/pull/26879) | Nov 29 |
