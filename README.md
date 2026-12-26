@@ -4,11 +4,11 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 24, 2026*
+*Updated December 25, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **32** | **25** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **237.2k** |
+| **32** | **25** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **238.1k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -23,9 +23,9 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24"]
-    y-axis "Merged PRs" 0 --> 38
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31]
+    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 25"]
+    y-axis "Merged PRs" 0 --> 39
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 32]
 ```
 
 ### Merged
@@ -386,6 +386,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| graphistry/pygraphistry | [fix(polars): make igraph, cugraph, circle layout LazyFrame-safe](https://github.com/graphistry/pygraphistry/pull/3026) | Dec 25 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
 | msoedov/agentic_security | [feat(scan): add --concurrency option](https://github.com/msoedov/agentic_security/pull/589) | Dec 24 |
 | kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
