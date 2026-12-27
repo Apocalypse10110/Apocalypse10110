@@ -4,18 +4,18 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 26, 2026*
+*Updated December 27, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **32** | **25** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **239.2k** |
+| **33** | **26** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **241.4k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
+    "Bug fix" : 9
     "Documentation" : 8
-    "Bug fix" : 8
     "Feature" : 5
     "Project metadata" : 1
 ```
@@ -23,12 +23,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 26"]
-    y-axis "Merged PRs" 0 --> 39
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 32]
+    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 27"]
+    y-axis "Merged PRs" 0 --> 40
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 33]
 ```
 
 ### Merged
+
+#### awslabs/cli-agent-orchestrator: Keep --input values as strings for string inputs
+Merged Dec 27, 2026 · [PR #2062](https://github.com/awslabs/cli-agent-orchestrator/pull/2062) · fixes [#2060](https://github.com/awslabs/cli-agent-orchestrator/issues/2060)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Bug fix | Python | +102 / -40 lines, 9 files | 23.6 hours |
+
+**What was wrong:** `cao workflow run --input` converted digit-only values to int and `true`/`false` to bool before the server saw them, without checking the declared input type. A `string` input such as `ticket=1234` was rejected, and `02139` lost its leading zero.  
+**What I changed:** The CLI now sends raw strings, and `_validate_inputs` converts a value only when the input is declared `int` or `bool`. I added a test that runs `_parse_inputs` into `_validate_inputs` for string, int and bool inputs and updated the existing coercion tests. The project's workflow tests passed in a sandbox, but I have not tested the change by hand.  
+**What I learned:** I learned that `--input` values pass through `_parse_inputs` before `_validate_inputs`, so any type coercion in the parsing step runs before the declared input type is known. Moving the conversion into the validation step, where the declared type is available, fixed the bug.
 
 #### 0xfurai/peekaping: Explain how to reach the API from Docker SQLite setup
 Merged Dec 25, 2026 · [PR #751](https://github.com/0xfurai/peekaping/pull/751) · fixes [#244](https://github.com/0xfurai/peekaping/issues/244)
@@ -386,7 +397,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| awslabs/cli-agent-orchestrator | [fix(workflow): keep --input values as strings for string inputs](https://github.com/awslabs/cli-agent-orchestrator/pull/2062) | Dec 26 |
 | graphistry/pygraphistry | [fix(polars): make igraph, cugraph, circle layout LazyFrame-safe](https://github.com/graphistry/pygraphistry/pull/3026) | Dec 25 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
 | msoedov/agentic_security | [feat(scan): add --concurrency option](https://github.com/msoedov/agentic_security/pull/589) | Dec 24 |
