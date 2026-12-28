@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **34** | **26** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **241.7k** |
+| **34** | **26** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **241.8k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -409,8 +409,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | Project | Pull request | Opened |
 |---|---|---|
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
-| msoedov/agentic_security | [feat(controls): send over-refusal controls with spec.probe](https://github.com/msoedov/agentic_security/pull/801) | Dec 28 |
-| msoedov/agentic_security | [refactor(ui): load provider presets from /v1/llm-specs](https://github.com/msoedov/agentic_security/pull/800) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
 | graphistry/pygraphistry | [fix(polars): make igraph, cugraph, circle layout LazyFrame-safe](https://github.com/graphistry/pygraphistry/pull/3026) | Dec 25 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
