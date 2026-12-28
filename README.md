@@ -8,14 +8,14 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **34** | **26** | Python, TypeScript, Go, JavaScript | **35.8 hours** | **242.1k** |
+| **35** | **27** | Python, TypeScript, Go, JavaScript | **39.5 hours** | **243.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 10
+    "Documentation" : 9
     "Bug fix" : 9
-    "Documentation" : 8
     "Feature" : 6
     "Project metadata" : 1
 ```
@@ -24,11 +24,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 27", "Dec 28"]
-    y-axis "Merged PRs" 0 --> 41
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 34]
+    y-axis "Merged PRs" 0 --> 42
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 35]
 ```
 
 ### Merged
+
+#### open-flight/openflight: Estimate battery runtime for X1202/X1206 cells
+Merged Dec 28, 2026 · [PR #467](https://github.com/open-flight/openflight/pull/467) · fixes [#334](https://github.com/open-flight/openflight/issues/334)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Documentation | Python | +40 / -0 lines, 1 file | 8 days |
+
+**What was wrong:** The power guide explained which cells fit the X1202 and X1206 boards but gave no runtime estimate, which is the first thing a builder needs when choosing cells. Issue #334 asked for that estimate.  
+**What I changed:** I added a "How long will it run?" section to docs/get-started/power.md, before Route 2b, with the runtime formula, load and efficiency assumptions, and a table for four pack sizes. I checked the table values against the formula; I have not rendered the Markdown or verified it by hand.  
+**What I learned:** I learned that the MAX17040 fuel gauge reports a state-of-charge percentage that does not depend on pack size, so the percentage alone cannot be used to estimate runtime for a different pack. I also learned that unrealistically high mAh ratings on cells should be treated as unreliable when estimating runtime.
 
 #### CrossGL/crosstl: Import SIMD shuffle calls as swizzles
 Merged Dec 27, 2026 · [PR #5454](https://github.com/CrossGL/crosstl/pull/5454)
@@ -408,6 +419,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| chunkhound/chunkhound | [test: strengthen weak docstring indexing assertions](https://github.com/chunkhound/chunkhound/pull/816) | Dec 28 |
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
 | graphistry/pygraphistry | [fix(polars): make igraph, cugraph, circle layout LazyFrame-safe](https://github.com/graphistry/pygraphistry/pull/3026) | Dec 25 |
@@ -416,7 +428,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
 | chunkhound/chunkhound | [refactor(db): remove scope stats helpers from providers](https://github.com/chunkhound/chunkhound/pull/742) | Dec 24 |
 | chunkhound/chunkhound | [refactor(config): remove autodoc_cleanup LLM config](https://github.com/chunkhound/chunkhound/pull/741) | Dec 24 |
-| open-flight/openflight | [docs(power): estimate battery runtime for X1202/X1206 cells](https://github.com/open-flight/openflight/pull/467) | Dec 20 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
 | microsoft/PyRIT | [FEAT: Add compute_paired_success_rate_difference analytics function](https://github.com/microsoft/PyRIT/pull/5408) | Dec 20 |
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
