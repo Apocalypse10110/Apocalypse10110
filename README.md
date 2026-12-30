@@ -8,12 +8,12 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **35** | **27** | Python, TypeScript, Go, JavaScript | **39.5 hours** | **244.5k** |
+| **36** | **28** | Python, TypeScript, Go, JavaScript | **42.3 hours** | **246.1k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 10
+    "Code improvement" : 11
     "Documentation" : 9
     "Bug fix" : 9
     "Feature" : 6
@@ -29,6 +29,17 @@ xychart-beta
 ```
 
 ### Merged
+
+#### chunkhound/chunkhound: Remove autodoc_cleanup LLM config
+Merged Dec 30, 2026 · [PR #741](https://github.com/chunkhound/chunkhound/pull/741) · fixes [#692](https://github.com/chunkhound/chunkhound/issues/692)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +25 / -222 lines, 8 files | 6 days |
+
+**What was wrong:** The autodoc_cleanup LLM role was no longer used, but LLMConfig still defined its three fields, its role resolution and validation branches, the --llm-autodoc-cleanup-* CLI flags, and CHUNKHOUND_LLM_AUTODOC_CLEANUP_* env handling. The configuration template also still documented it (issue #692).  
+**What I changed:** I removed all of those pieces from chunkhound/core/config/llm_config.py, dropped the role from the affected unit and integration tests, replaced the autodoc cleanup validation test with checks that the fields and role are gone, and removed it from configuration.template.md. I could not run the tests, mypy, or lint, so I verified only by grep that the removed field, flag, and env names no longer appear in the repository.  
+**What I learned:** I learned that LLMConfig sets extra='ignore', so leftover autodoc_cleanup config keys and env vars are dropped without error, while removed argparse flags fail immediately. That means a removal like this breaks scripts that pass the flags and goes unnoticed for anyone who only sets the env vars, so it needs a breaking-change note.
 
 #### open-flight/openflight: Estimate battery runtime for X1202/X1206 cells
 Merged Dec 28, 2026 · [PR #467](https://github.com/open-flight/openflight/pull/467) · fixes [#334](https://github.com/open-flight/openflight/issues/334)
@@ -427,7 +438,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | msoedov/agentic_security | [feat(scan): add --concurrency option](https://github.com/msoedov/agentic_security/pull/589) | Dec 24 |
 | kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
 | chunkhound/chunkhound | [refactor(db): remove scope stats helpers from providers](https://github.com/chunkhound/chunkhound/pull/742) | Dec 24 |
-| chunkhound/chunkhound | [refactor(config): remove autodoc_cleanup LLM config](https://github.com/chunkhound/chunkhound/pull/741) | Dec 24 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
 | microsoft/PyRIT | [FEAT: Add compute_paired_success_rate_difference analytics function](https://github.com/microsoft/PyRIT/pull/5408) | Dec 20 |
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
