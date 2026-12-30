@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **36** | **28** | Python, TypeScript, Go, JavaScript | **42.3 hours** | **246.1k** |
+| **37** | **28** | Python, TypeScript, Go, JavaScript | **45.2 hours** | **246.1k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -17,6 +17,7 @@ pie title Merged contributions by type
     "Documentation" : 9
     "Bug fix" : 9
     "Feature" : 6
+    "Tests" : 1
     "Project metadata" : 1
 ```
 
@@ -29,6 +30,17 @@ xychart-beta
 ```
 
 ### Merged
+
+#### chunkhound/chunkhound: Strengthen weak docstring indexing assertions
+Merged Dec 30, 2026 · [PR #816](https://github.com/chunkhound/chunkhound/pull/816) · fixes [#815](https://github.com/chunkhound/chunkhound/issues/815)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Tests | Python | +34 / -0 lines, 1 file | 45.7 hours |
+
+**What was wrong:** Six tests in tests/test_python_docstring_indexing.py only checked that the query returned a non-empty result (len(x) > 0). They would still pass if the returned chunk lacked the docstring marker, so they did not confirm the indexer returned the right content. Fixes #815.  
+**What I changed:** I added assertions that each marker appears in the returned chunk's content, and for function and class docstrings, that the same chunk includes the def or class line (+34 lines in one file). I did not run the tests or the project's suite, so this is unverified. I left the six if-guarded tests (Bucket 2) unchanged for a follow-up.  
+**What I learned:** I learned that a len(x) > 0 check passes for any non-empty result, so a test has to inspect the returned chunk's content to confirm the indexer returned the expected text. I have not yet confirmed that the docstring stays in the enclosing symbol's chunk, which the new def/class assertions assume.
 
 #### chunkhound/chunkhound: Remove autodoc_cleanup LLM config
 Merged Dec 30, 2026 · [PR #741](https://github.com/chunkhound/chunkhound/pull/741) · fixes [#692](https://github.com/chunkhound/chunkhound/issues/692)
@@ -431,7 +443,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | Project | Pull request | Opened |
 |---|---|---|
 | sqlfluff/sqlfluff | [docs: add contributor guides landing page](https://github.com/sqlfluff/sqlfluff/pull/9787) | Dec 28 |
-| chunkhound/chunkhound | [test: strengthen weak docstring indexing assertions](https://github.com/chunkhound/chunkhound/pull/816) | Dec 28 |
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
