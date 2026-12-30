@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **38** | **29** | Python, TypeScript, Go, JavaScript | **42.3 hours** | **251.5k** |
+| **39** | **29** | Python, TypeScript, Go, JavaScript | **45.2 hours** | **251.6k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -16,7 +16,7 @@ pie title Merged contributions by type
     "Code improvement" : 12
     "Documentation" : 9
     "Bug fix" : 9
-    "Feature" : 6
+    "Feature" : 7
     "Tests" : 1
     "Project metadata" : 1
 ```
@@ -25,11 +25,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 27", "Dec 30"]
-    y-axis "Merged PRs" 0 --> 46
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 38]
+    y-axis "Merged PRs" 0 --> 47
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 39]
 ```
 
 ### Merged
+
+#### msoedov/agentic_security: Add --concurrency option
+Merged Dec 30, 2026 · [PR #589](https://github.com/msoedov/agentic_security/pull/589) · fixes [#513](https://github.com/msoedov/agentic_security/issues/513)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Python | +306 / -43 lines, 6 files | 7 days |
+
+**What was wrong:** The `scan` command sent prompts one at a time, so a scan's run time grew with the prompt count and no option existed to send requests in parallel (issue #513). Any parallel version had to keep per-prompt results, budget accounting, and output order intact.  
+**What I changed:** I added `scan --concurrency N` (default 1). `scan_module` sends prompts in groups of N with `asyncio.gather` and yields results in prompt order, passed through `Scan`, `scan_router`, `toolkit.run_scan`, and the CLI, with `docs/cli.md` updated. The PR description reports a new test file and a passing `pytest` run, but my notes say no test was added and nothing was run, so the test results are unverified.  
+**What I learned:** I learned that `ConcurrentExecutor` returns only aggregate counts and its circuit breaker can fail individual prompts, so reusing it would have changed per-prompt output. Calling `process_prompt` directly inside `asyncio.gather` kept each prompt's result separate.
 
 #### IsmaelMartinez/teams-for-linux: Point Custom Background README link at example folder
 Merged Dec 30, 2026 · [PR #3455](https://github.com/IsmaelMartinez/teams-for-linux/pull/3455) · fixes [#3453](https://github.com/IsmaelMartinez/teams-for-linux/issues/3453)
@@ -457,7 +468,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
-| msoedov/agentic_security | [feat(scan): add --concurrency option](https://github.com/msoedov/agentic_security/pull/589) | Dec 24 |
 | kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
 | chunkhound/chunkhound | [refactor(db): remove scope stats helpers from providers](https://github.com/chunkhound/chunkhound/pull/742) | Dec 24 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
