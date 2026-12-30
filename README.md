@@ -8,12 +8,12 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **37** | **28** | Python, TypeScript, Go, JavaScript | **45.2 hours** | **246.1k** |
+| **38** | **29** | Python, TypeScript, Go, JavaScript | **42.3 hours** | **251.5k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 11
+    "Code improvement" : 12
     "Documentation" : 9
     "Bug fix" : 9
     "Feature" : 6
@@ -25,11 +25,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 27", "Dec 30"]
-    y-axis "Merged PRs" 0 --> 45
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 37]
+    y-axis "Merged PRs" 0 --> 46
+    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 38]
 ```
 
 ### Merged
+
+#### IsmaelMartinez/teams-for-linux: Point Custom Background README link at example folder
+Merged Dec 30, 2026 · [PR #3455](https://github.com/IsmaelMartinez/teams-for-linux/pull/3455) · fixes [#3453](https://github.com/IsmaelMartinez/teams-for-linux/issues/3453)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | JavaScript | +38 / -1 lines, 2 files | 50 min |
+
+**What was wrong:** The Custom Background row in docs-site/docs/development/module-index.md linked to app/customBackground/README.md, which does not exist, so GitHub returned a 404 (issue #3453). The only README for that module is in app/customBackground/example/.  
+**What I changed:** I pointed the link at app/customBackground/example/README.md and added tests/unit/docsLinks.test.js, which checks that every blob/main/app link in the docs resolves to a real path. I verified the link target by reading the repository, but I did not run the test suite, so the new test is unverified.  
+**What I learned:** I learned that the docs link to source files with GitHub blob/main URLs, which fail with a 404 rather than a build error when a path is wrong. A small test that resolves those paths against the working tree can catch this before merge.
 
 #### chunkhound/chunkhound: Strengthen weak docstring indexing assertions
 Merged Dec 30, 2026 · [PR #816](https://github.com/chunkhound/chunkhound/pull/816) · fixes [#815](https://github.com/chunkhound/chunkhound/issues/815)
@@ -442,7 +453,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
-| IsmaelMartinez/teams-for-linux | [docs: point Custom Background README link at example folder](https://github.com/IsmaelMartinez/teams-for-linux/pull/3455) | Dec 30 |
 | sqlfluff/sqlfluff | [docs: add contributor guides landing page](https://github.com/sqlfluff/sqlfluff/pull/9787) | Dec 28 |
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
