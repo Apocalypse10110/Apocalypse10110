@@ -4,16 +4,16 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 30, 2026*
+*Updated December 31, 2026*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **39** | **29** | Python, TypeScript, Go, JavaScript | **45.2 hours** | **251.9k** |
+| **40** | **29** | Python, TypeScript, JavaScript, Go | **42.3 hours** | **252k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 12
+    "Code improvement" : 13
     "Documentation" : 9
     "Bug fix" : 9
     "Feature" : 7
@@ -24,12 +24,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Nov 30", "Dec 3", "Dec 6", "Dec 9", "Dec 12", "Dec 15", "Dec 18", "Dec 21", "Dec 24", "Dec 27", "Dec 30"]
-    y-axis "Merged PRs" 0 --> 47
-    line [2, 4, 8, 10, 12, 17, 21, 25, 27, 31, 34, 39]
+    x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Dec 31"]
+    y-axis "Merged PRs" 0 --> 48
+    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 40]
 ```
 
 ### Merged
+
+#### IsmaelMartinez/teams-for-linux: Show testing and documentation checklists
+Merged Dec 31, 2026 · [PR #3465](https://github.com/IsmaelMartinez/teams-for-linux/pull/3465) · fixes [#3460](https://github.com/IsmaelMartinez/teams-for-linux/issues/3460)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | JavaScript | +50 / -12 lines, 2 files | 22.9 hours |
+
+**What was wrong:** The Testing and Documentation checklists in `.github/PULL_REQUEST_TEMPLATE.md` sat inside HTML comments, so GitHub did not render the ten `- [ ]` checkboxes and contributors could not see them when opening a pull request.  
+**What I changed:** I moved the closing `-->` so that only the guidance text stays commented, removed the two leading spaces before each checkbox, and added a unit test that strips HTML comments and expects all ten checkbox lines to remain. I have not run the test or checked the GitHub preview, so the change is verified only by reading the template.  
+**What I learned:** I learned that an HTML comment hides everything between its delimiters, including Markdown task list items, so the closing `-->` has to appear before the first checkbox. I also saw that the project's PR template relies on this distinction between guidance text and rendered checklists.
 
 #### msoedov/agentic_security: Add --concurrency option
 Merged Dec 30, 2026 · [PR #589](https://github.com/msoedov/agentic_security/pull/589) · fixes [#513](https://github.com/msoedov/agentic_security/issues/513)
@@ -470,7 +481,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
 | kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
-| chunkhound/chunkhound | [refactor(db): remove scope stats helpers from providers](https://github.com/chunkhound/chunkhound/pull/742) | Dec 24 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
 | microsoft/PyRIT | [FEAT: Add compute_paired_success_rate_difference analytics function](https://github.com/microsoft/PyRIT/pull/5408) | Dec 20 |
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
