@@ -4,16 +4,16 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated December 31, 2026*
+*Updated January 1, 2027*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **41** | **29** | Python, TypeScript, JavaScript, Go | **45.2 hours** | **252.4k** |
+| **42** | **30** | Python, TypeScript, JavaScript, Go | **42.3 hours** | **254.4k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
-    "Code improvement" : 13
+    "Code improvement" : 14
     "Documentation" : 9
     "Bug fix" : 9
     "Feature" : 8
@@ -24,12 +24,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Dec 31"]
-    y-axis "Merged PRs" 0 --> 50
-    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 41]
+    x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Jan 1"]
+    y-axis "Merged PRs" 0 --> 51
+    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 42]
 ```
 
 ### Merged
+
+#### lightly-ai/lightly-train: Share one denoising attention mask function
+Merged Jan 1, 2027 · [PR #1126](https://github.com/lightly-ai/lightly-train/pull/1126) · fixes [#1124](https://github.com/lightly-ai/lightly-train/issues/1124)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Code improvement | Python | +4 / -14 lines, 1 file | 27.6 hours |
+
+**What was wrong:** The keypoint denoising module had its own copy of the denoising attention mask function, `_get_attn_mask`, which duplicated the shared `get_attention_mask` in `ltdetr_components/denoising.py`. Two copies of the same logic could drift apart over time.  
+**What I changed:** I removed the local `_get_attn_mask` (net +4 / -14 lines) and switched the keypoint code to the shared `get_attention_mask`. I checked that the old and new masks matched for 120 combinations of group count, group size, and query count with a one-off script, and the targeted test suites passed (53 tests), with Ruff and mypy clean on the changed file.  
+**What I learned:** I learned that the denoising attention mask is kept in the shared `ltdetr_components/denoising.py` module, so task components can import it instead of keeping their own versions. I also saw that the oriented object detection copy is still separate and will switch to the shared function once its pull request is merged.
 
 #### microsoft/PyRIT: Add compute_paired_success_rate_difference analytics function
 Merged Dec 31, 2026 · [PR #5408](https://github.com/microsoft/PyRIT/pull/5408) · fixes [#5112](https://github.com/microsoft/PyRIT/issues/5112)
@@ -486,11 +497,19 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| silexlabs/Silex | [fix(settings): add hr to the tag name options](https://github.com/silexlabs/Silex/pull/1994) | Jan 1 |
+| msoedov/agentic_security | [feat(poisoned_resource): add issue.json resource](https://github.com/msoedov/agentic_security/pull/873) | Jan 1 |
+| msoedov/agentic_security | [feat(poisoned_resource): add invite.ics calendar resource](https://github.com/msoedov/agentic_security/pull/872) | Jan 1 |
+| graphql-python/graphql-core | [perf(execution): skip stream directive lookup without directives](https://github.com/graphql-python/graphql-core/pull/351) | Jan 1 |
+| version-fox/vfox | [feat(plugin): pass the real install path to EnvKeys](https://github.com/version-fox/vfox/pull/1372) | Jan 1 |
+| p2r3/convert | [feat(ffmpeg): log the ffmpeg command used for conversion](https://github.com/p2r3/convert/pull/851) | Jan 1 |
+| syself/cluster-api-provider-hetzner | [test: remove osClientAfterCloudInit from SSH test factory](https://github.com/syself/cluster-api-provider-hetzner/pull/2417) | Jan 1 |
+| pyscf/pyscf | [fix(pyproject): add uv git sources for unpublished extras](https://github.com/pyscf/pyscf/pull/3788) | Jan 1 |
+| pyscf/pyscf | [fix(solvent): support UCASCI in CASCIWithSolvent](https://github.com/pyscf/pyscf/pull/3787) | Jan 1 |
+| yonahd/kor | [feat(runtimeclass): detect unused RuntimeClasses](https://github.com/yonahd/kor/pull/750) | Jan 1 |
 | dbt-labs/dbt-mcp | [feat(tools): rename fusion tools to v2](https://github.com/dbt-labs/dbt-mcp/pull/990) | Jan 1 |
 | catalyst-cooperative/pudl | [fix(helpers): null capacity factor when capacity is zero](https://github.com/catalyst-cooperative/pudl/pull/5976) | Jan 1 |
 | catalyst-cooperative/pudl | [fix(eia923): null impossible fuel heat and mercury content](https://github.com/catalyst-cooperative/pudl/pull/5975) | Jan 1 |
-| lightly-ai/lightly-train | [refactor(ltdetr): share one denoising attention mask function](https://github.com/lightly-ai/lightly-train/pull/1126) | Dec 31 |
-| microsoft/PyRIT | [MAINT: Remove configured defaults from scenarios](https://github.com/microsoft/PyRIT/pull/5859) | Dec 31 |
 | sqlfluff/sqlfluff | [docs: add contributor guides landing page](https://github.com/sqlfluff/sqlfluff/pull/9787) | Dec 28 |
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
