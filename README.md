@@ -8,15 +8,15 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **42** | **30** | Python, TypeScript, JavaScript, Go | **42.3 hours** | **254.4k** |
+| **43** | **31** | Python, TypeScript, JavaScript, Go | **39.5 hours** | **258.7k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 14
+    "Feature" : 9
     "Documentation" : 9
     "Bug fix" : 9
-    "Feature" : 8
     "Tests" : 1
     "Project metadata" : 1
 ```
@@ -25,11 +25,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Jan 1"]
-    y-axis "Merged PRs" 0 --> 51
-    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 42]
+    y-axis "Merged PRs" 0 --> 52
+    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 43]
 ```
 
 ### Merged
+
+#### p2r3/convert: Log the ffmpeg command used for conversion
+Merged Jan 1, 2027 · [PR #851](https://github.com/p2r3/convert/pull/851) · fixes [#847](https://github.com/p2r3/convert/issues/847)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | TypeScript | +4 / -0 lines, 1 file | 1.8 hours |
+
+**What was wrong:** The FFmpeg handler passed its arguments to ffmpeg without showing them anywhere, so users could not see or copy the exact command used for a conversion. The issue (#847) asked for a way to get that command.  
+**What I changed:** I added four lines to `src/handlers/FFmpeg.ts` that log the full `ffmpeg` command through `ctx.log` before it runs, quoting arguments that contain special characters. I have not run or tested the change by hand, and the project's tests were not run on it.  
+**What I learned:** I learned that the handler already has a `ctx.log` channel for output, so adding a log line was smaller than the button the issue requested. I also learned that the file names in the command are internal virtual names, so the logged command is not a copy-paste match for local files.
 
 #### lightly-ai/lightly-train: Share one denoising attention mask function
 Merged Jan 1, 2027 · [PR #1126](https://github.com/lightly-ai/lightly-train/pull/1126) · fixes [#1124](https://github.com/lightly-ai/lightly-train/issues/1124)
@@ -503,7 +514,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | msoedov/agentic_security | [feat(poisoned_resource): add issue.json resource](https://github.com/msoedov/agentic_security/pull/873) | Jan 1 |
 | msoedov/agentic_security | [feat(poisoned_resource): add invite.ics calendar resource](https://github.com/msoedov/agentic_security/pull/872) | Jan 1 |
 | version-fox/vfox | [feat(plugin): pass the real install path to EnvKeys](https://github.com/version-fox/vfox/pull/1372) | Jan 1 |
-| p2r3/convert | [feat(ffmpeg): log the ffmpeg command used for conversion](https://github.com/p2r3/convert/pull/851) | Jan 1 |
 | syself/cluster-api-provider-hetzner | [test: remove osClientAfterCloudInit from SSH test factory](https://github.com/syself/cluster-api-provider-hetzner/pull/2417) | Jan 1 |
 | pyscf/pyscf | [fix(pyproject): add uv git sources for unpublished extras](https://github.com/pyscf/pyscf/pull/3788) | Jan 1 |
 | pyscf/pyscf | [fix(solvent): support UCASCI in CASCIWithSolvent](https://github.com/pyscf/pyscf/pull/3787) | Jan 1 |
