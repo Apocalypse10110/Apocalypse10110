@@ -486,6 +486,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| dbt-labs/dbt-mcp | [feat(tools): rename fusion tools to v2](https://github.com/dbt-labs/dbt-mcp/pull/990) | Jan 1 |
 | catalyst-cooperative/pudl | [fix(helpers): null capacity factor when capacity is zero](https://github.com/catalyst-cooperative/pudl/pull/5976) | Jan 1 |
 | catalyst-cooperative/pudl | [fix(eia923): null impossible fuel heat and mercury content](https://github.com/catalyst-cooperative/pudl/pull/5975) | Jan 1 |
 | lightly-ai/lightly-train | [refactor(ltdetr): share one denoising attention mask function](https://github.com/lightly-ai/lightly-train/pull/1126) | Dec 31 |
