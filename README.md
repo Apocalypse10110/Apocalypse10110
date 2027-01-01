@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **40** | **29** | Python, TypeScript, JavaScript, Go | **42.3 hours** | **252.1k** |
+| **41** | **29** | Python, TypeScript, JavaScript, Go | **45.2 hours** | **252.3k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -16,7 +16,7 @@ pie title Merged contributions by type
     "Code improvement" : 13
     "Documentation" : 9
     "Bug fix" : 9
-    "Feature" : 7
+    "Feature" : 8
     "Tests" : 1
     "Project metadata" : 1
 ```
@@ -25,11 +25,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Dec 31"]
-    y-axis "Merged PRs" 0 --> 48
-    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 40]
+    y-axis "Merged PRs" 0 --> 50
+    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 41]
 ```
 
 ### Merged
+
+#### microsoft/PyRIT: Add compute_paired_success_rate_difference analytics function
+Merged Dec 31, 2026 · [PR #5408](https://github.com/microsoft/PyRIT/pull/5408) · fixes [#5112](https://github.com/microsoft/PyRIT/issues/5112)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Python | +499 / -0 lines, 4 files | 12 days |
+
+**What was wrong:** pyrit.analytics had no function for comparing two runs of the same scenario on the same keys. Issue #5112 proposed a paired comparison of the decided success rate, and the project did not provide one.  
+**What I changed:** I added compute_paired_success_rate_difference to pyrit.analytics. It pairs outcomes by key, reports both rates and their difference with optional cluster-aware bounds and a McNemar p-value, and returns a frozen PairedSuccessRateDifference. I also documented it in doc/code/analytics/0_attack_results.md and added unit tests in tests/unit/analytics/test_paired_rate_difference.py.  
+**What I learned:** I learned that when several keys share a cluster such as seed_group_id, the variance of a paired difference has to be computed over clusters rather than individual keys. The finite-cluster correction and the Student's t degrees of freedom both depend on the cluster count.
 
 #### IsmaelMartinez/teams-for-linux: Show testing and documentation checklists
 Merged Dec 31, 2026 · [PR #3465](https://github.com/IsmaelMartinez/teams-for-linux/pull/3465) · fixes [#3460](https://github.com/IsmaelMartinez/teams-for-linux/issues/3460)
@@ -475,14 +486,18 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| catalyst-cooperative/pudl | [fix(helpers): null capacity factor when capacity is zero](https://github.com/catalyst-cooperative/pudl/pull/5976) | Jan 1 |
+| catalyst-cooperative/pudl | [fix(eia923): null impossible fuel heat and mercury content](https://github.com/catalyst-cooperative/pudl/pull/5975) | Jan 1 |
+| lightly-ai/lightly-train | [refactor(ltdetr): share one denoising attention mask function](https://github.com/lightly-ai/lightly-train/pull/1126) | Dec 31 |
 | microsoft/PyRIT | [MAINT: Remove configured defaults from scenarios](https://github.com/microsoft/PyRIT/pull/5859) | Dec 31 |
 | sqlfluff/sqlfluff | [docs: add contributor guides landing page](https://github.com/sqlfluff/sqlfluff/pull/9787) | Dec 28 |
 | spring1843/go-dsa | [docs(linkedlist): correct back insertion complexity and deletion notes](https://github.com/spring1843/go-dsa/pull/387) | Dec 28 |
 | llm-d/llm-d-router | [fix(sidecar): match vLLM stream shape in chunked decode](https://github.com/llm-d/llm-d-router/pull/6272) | Dec 28 |
+| graphistry/pygraphistry | [fix(igraph): collect Polars LazyFrames before from_igraph merges](https://github.com/graphistry/pygraphistry/pull/3026) | Dec 25 |
 | spring1843/go-dsa | [docs(complexity): name the input sizes in four doc comments](https://github.com/spring1843/go-dsa/pull/358) | Dec 24 |
 | kubevela/kubevela | [Fix(defkit): only definition files in workflowsteps/ supersede workflo](https://github.com/kubevela/kubevela/pull/8136) | Dec 24 |
+| chunkhound/chunkhound | [refactor(db): remove scope stats helpers from providers](https://github.com/chunkhound/chunkhound/pull/742) | Dec 24 |
 | go-gremlins/gremlins | [feat(mutator): add FLIP_BOOLEANS mutator for true and false literals](https://github.com/go-gremlins/gremlins/pull/605) | Dec 20 |
-| microsoft/PyRIT | [FEAT: Add compute_paired_success_rate_difference analytics function](https://github.com/microsoft/PyRIT/pull/5408) | Dec 20 |
 | grafana/alloy | [docs: rename misleading "Logs over TCP" scenario to HTTP](https://github.com/grafana/alloy/pull/8012) | Dec 16 |
 | grafana/alloy | [docs: clarify required volume mounts for cadvisor exporter](https://github.com/grafana/alloy/pull/8011) | Dec 16 |
 | pandas-dev/pandas | [DOC: document Window.aggregate callable input for win_type](https://github.com/pandas-dev/pandas/pull/72913) | Dec 9 |
