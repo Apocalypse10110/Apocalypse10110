@@ -497,10 +497,11 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| graphistry/pygraphistry | [docs(lean): prove semijoin before endpoint join is redundant](https://github.com/graphistry/pygraphistry/pull/3465) | Jan 1 |
+| silexlabs/Silex | [fix(cms): publish fixed numbers unquoted in liquid conditions](https://github.com/silexlabs/Silex/pull/1995) | Jan 1 |
 | silexlabs/Silex | [fix(settings): add hr to the tag name options](https://github.com/silexlabs/Silex/pull/1994) | Jan 1 |
 | msoedov/agentic_security | [feat(poisoned_resource): add issue.json resource](https://github.com/msoedov/agentic_security/pull/873) | Jan 1 |
 | msoedov/agentic_security | [feat(poisoned_resource): add invite.ics calendar resource](https://github.com/msoedov/agentic_security/pull/872) | Jan 1 |
-| graphql-python/graphql-core | [perf(execution): skip stream directive lookup without directives](https://github.com/graphql-python/graphql-core/pull/351) | Jan 1 |
 | version-fox/vfox | [feat(plugin): pass the real install path to EnvKeys](https://github.com/version-fox/vfox/pull/1372) | Jan 1 |
 | p2r3/convert | [feat(ffmpeg): log the ffmpeg command used for conversion](https://github.com/p2r3/convert/pull/851) | Jan 1 |
 | syself/cluster-api-provider-hetzner | [test: remove osClientAfterCloudInit from SSH test factory](https://github.com/syself/cluster-api-provider-hetzner/pull/2417) | Jan 1 |
