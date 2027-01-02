@@ -508,6 +508,9 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| elmohq/elmo | [refactor(web): move groupBy helper into lib/utils](https://github.com/elmohq/elmo/pull/1511) | Jan 2 |
+| catalyst-cooperative/pudl | [fix(eia176): clean units of natural gas pump price](https://github.com/catalyst-cooperative/pudl/pull/5979) | Jan 2 |
+| catalyst-cooperative/pudl | [fix(rus12): convert renewable plant capacity_factor to a fraction](https://github.com/catalyst-cooperative/pudl/pull/5978) | Jan 2 |
 | graphistry/pygraphistry | [docs(lean): prove semijoin before endpoint join is redundant](https://github.com/graphistry/pygraphistry/pull/3465) | Jan 1 |
 | silexlabs/Silex | [fix(cms): publish fixed numbers unquoted in liquid conditions](https://github.com/silexlabs/Silex/pull/1995) | Jan 1 |
 | silexlabs/Silex | [fix(settings): add hr to the tag name options](https://github.com/silexlabs/Silex/pull/1994) | Jan 1 |
