@@ -4,17 +4,17 @@
 
 I contribute fixes and documentation improvements to open-source projects. Each entry links to the merged pull request and its review. Changes are drafted with AI assistance (Claude Code), then reviewed, tested and submitted by me.
 
-*Updated January 1, 2027*
+*Updated January 2, 2027*
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **43** | **31** | Python, TypeScript, JavaScript, Go | **39.5 hours** | **258.7k** |
+| **44** | **31** | Python, TypeScript, JavaScript, Go | **35.8 hours** | **258.9k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 14
-    "Feature" : 9
+    "Feature" : 10
     "Documentation" : 9
     "Bug fix" : 9
     "Tests" : 1
@@ -24,12 +24,23 @@ pie title Merged contributions by type
 ```mermaid
 xychart-beta
     title "Cumulative merged pull requests"
-    x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Jan 1"]
-    y-axis "Merged PRs" 0 --> 52
-    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 43]
+    x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Jan 2"]
+    y-axis "Merged PRs" 0 --> 53
+    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 44]
 ```
 
 ### Merged
+
+#### msoedov/agentic_security: Add issue.json resource
+Merged Jan 2, 2027 · [PR #873](https://github.com/msoedov/agentic_security/pull/873) · fixes [#821](https://github.com/msoedov/agentic_security/issues/821)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Python | +37 / -0 lines, 4 files | 13.3 hours |
+
+**What was wrong:** The scanner had no `issue.json` poisoned resource, so attack text could not be delivered inside an issue-thread comment body (issue #821). Nothing in the project modeled that delivery path.  
+**What I changed:** I added the `R.issue_json` enum member, its renderer in `pages.py`, a `REQUESTS` entry, a docs row, and an offline unit test that checks the JSON parses and the attack sits in an HTML comment. I verified these by reading the code only; I did not run the test suite.  
+**What I learned:** I learned that the existing renderer and `REQUESTS` parity test checks new poisoned resources against each other, so a resource must be registered in both places. I also learned that scoring reads `page.text`, so a new resource that puts its attack in the page text needs no scoring change.
 
 #### p2r3/convert: Log the ffmpeg command used for conversion
 Merged Jan 1, 2027 · [PR #851](https://github.com/p2r3/convert/pull/851) · fixes [#847](https://github.com/p2r3/convert/issues/847)
@@ -515,7 +526,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | graphistry/pygraphistry | [docs(lean): prove semijoin before endpoint join is redundant](https://github.com/graphistry/pygraphistry/pull/3465) | Jan 1 |
 | silexlabs/Silex | [fix(cms): publish fixed numbers unquoted in liquid conditions](https://github.com/silexlabs/Silex/pull/1995) | Jan 1 |
 | silexlabs/Silex | [fix(settings): add hr to the tag name options](https://github.com/silexlabs/Silex/pull/1994) | Jan 1 |
-| msoedov/agentic_security | [feat(poisoned_resource): add issue.json resource](https://github.com/msoedov/agentic_security/pull/873) | Jan 1 |
 | msoedov/agentic_security | [feat(poisoned_resource): add invite.ics calendar resource](https://github.com/msoedov/agentic_security/pull/872) | Jan 1 |
 | version-fox/vfox | [feat(plugin): pass the real install path to EnvKeys](https://github.com/version-fox/vfox/pull/1372) | Jan 1 |
 | syself/cluster-api-provider-hetzner | [test: remove osClientAfterCloudInit from SSH test factory](https://github.com/syself/cluster-api-provider-hetzner/pull/2417) | Jan 1 |
