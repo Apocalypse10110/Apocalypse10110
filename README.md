@@ -8,7 +8,7 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **45** | **32** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **262.9k** |
+| **45** | **32** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **263k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
@@ -543,7 +543,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | msoedov/agentic_security | [feat(poisoned_resource): add invite.ics calendar resource](https://github.com/msoedov/agentic_security/pull/872) | Jan 1 |
 | syself/cluster-api-provider-hetzner | [test: remove osClientAfterCloudInit from SSH test factory](https://github.com/syself/cluster-api-provider-hetzner/pull/2417) | Jan 1 |
 | pyscf/pyscf | [fix(pyproject): add uv git sources for unpublished extras](https://github.com/pyscf/pyscf/pull/3788) | Jan 1 |
-| pyscf/pyscf | [fix(solvent): support UCASCI in CASCIWithSolvent](https://github.com/pyscf/pyscf/pull/3787) | Jan 1 |
 | yonahd/kor | [feat(runtimeclass): detect unused RuntimeClasses](https://github.com/yonahd/kor/pull/750) | Jan 1 |
 | dbt-labs/dbt-mcp | [feat(tools): rename fusion tools to v2](https://github.com/dbt-labs/dbt-mcp/pull/990) | Jan 1 |
 | catalyst-cooperative/pudl | [fix(helpers): null capacity factor when capacity is zero](https://github.com/catalyst-cooperative/pudl/pull/5976) | Jan 1 |
