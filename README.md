@@ -530,6 +530,7 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| elmohq/elmo | [refactor(lib): remove non-null assertions in report metrics](https://github.com/elmohq/elmo/pull/1514) | Jan 2 |
 | jupyterlite/jupyterlite | [docs: explain how packages are resolved with micropip and %pip](https://github.com/jupyterlite/jupyterlite/pull/2193) | Jan 2 |
 | elmohq/elmo | [refactor(web): move groupBy helper into lib/utils](https://github.com/elmohq/elmo/pull/1511) | Jan 2 |
 | catalyst-cooperative/pudl | [fix(eia176): clean units of natural gas pump price](https://github.com/catalyst-cooperative/pudl/pull/5979) | Jan 2 |
