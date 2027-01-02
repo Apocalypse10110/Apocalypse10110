@@ -8,13 +8,13 @@ I contribute fixes and documentation improvements to open-source projects. Each 
 
 | Merged PRs | Projects | Languages | Median time to merge | Combined stars of projects |
 |:---:|:---:|:---:|:---:|:---:|
-| **44** | **31** | Python, TypeScript, JavaScript, Go | **35.8 hours** | **258.9k** |
+| **45** | **32** | Python, TypeScript, Go, JavaScript | **32.1 hours** | **262.9k** |
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'pie1': '#4C9AFF', 'pie2': '#F5A623', 'pie3': '#2ECC71', 'pie4': '#E056FD', 'pie5': '#FF6B6B', 'pie6': '#00CEC9', 'pie7': '#FDCB6E', 'pie8': '#A29BFE', 'pieTitleTextColor': '#8B949E', 'pieLegendTextColor': '#8B949E', 'pieSectionTextColor': '#FFFFFF', 'pieStrokeColor': '#FFFFFF'}}}%%
 pie title Merged contributions by type
     "Code improvement" : 14
-    "Feature" : 10
+    "Feature" : 11
     "Documentation" : 9
     "Bug fix" : 9
     "Tests" : 1
@@ -25,11 +25,22 @@ pie title Merged contributions by type
 xychart-beta
     title "Cumulative merged pull requests"
     x-axis ["Nov 27", "Dec 1", "Dec 5", "Dec 9", "Dec 13", "Dec 17", "Dec 21", "Dec 25", "Dec 29", "Jan 2"]
-    y-axis "Merged PRs" 0 --> 53
-    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 44]
+    y-axis "Merged PRs" 0 --> 54
+    line [2, 4, 10, 12, 19, 25, 27, 32, 35, 45]
 ```
 
 ### Merged
+
+#### version-fox/vfox: Pass the real install path to EnvKeys
+Merged Jan 2, 2027 · [PR #1372](https://github.com/version-fox/vfox/pull/1372) · fixes [#1243](https://github.com/version-fox/vfox/issues/1243)
+
+| Type | Language | Size | Time to merge |
+|---|---|---|---|
+| Feature | Go | +221 / -3 lines, 6 files | 15 hours |
+
+**What was wrong:** EnvKeys was passed runtimePackage.Path, which during `vfox use` can be a scope link still pointing at the previous version. Plugins reading ctx.main and ctx.sdkInfo therefore had no reliable way to find the real install directory of the requested version.  
+**What I changed:** I added an InstallPath field to InstalledPackageItem, set it from the package directory in sdk.EnvKeys (including add- directories) and from the link target during link validation, and left ctx.path unchanged. I did not build or run the tests, and my notes say no tests or docs were added even though the PR lists a test file and two docs files, so that discrepancy needs checking. I also haven't confirmed whether the Lua codec honors omitempty, so plugins may see an empty installPath.  
+**What I learned:** I learned that vfox's `use` flow can give EnvKeys a scope link path instead of the version's own directory, so the real install location has to be derived from the package directory in internal/sdk/sdk.go rather than taken from runtimePackage.Path.
 
 #### msoedov/agentic_security: Add issue.json resource
 Merged Jan 2, 2027 · [PR #873](https://github.com/msoedov/agentic_security/pull/873) · fixes [#821](https://github.com/msoedov/agentic_security/issues/821)
@@ -527,7 +538,6 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 | silexlabs/Silex | [fix(cms): publish fixed numbers unquoted in liquid conditions](https://github.com/silexlabs/Silex/pull/1995) | Jan 1 |
 | silexlabs/Silex | [fix(settings): add hr to the tag name options](https://github.com/silexlabs/Silex/pull/1994) | Jan 1 |
 | msoedov/agentic_security | [feat(poisoned_resource): add invite.ics calendar resource](https://github.com/msoedov/agentic_security/pull/872) | Jan 1 |
-| version-fox/vfox | [feat(plugin): pass the real install path to EnvKeys](https://github.com/version-fox/vfox/pull/1372) | Jan 1 |
 | syself/cluster-api-provider-hetzner | [test: remove osClientAfterCloudInit from SSH test factory](https://github.com/syself/cluster-api-provider-hetzner/pull/2417) | Jan 1 |
 | pyscf/pyscf | [fix(pyproject): add uv git sources for unpublished extras](https://github.com/pyscf/pyscf/pull/3788) | Jan 1 |
 | pyscf/pyscf | [fix(solvent): support UCASCI in CASCIWithSolvent](https://github.com/pyscf/pyscf/pull/3787) | Jan 1 |
