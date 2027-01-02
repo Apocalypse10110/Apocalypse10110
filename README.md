@@ -530,6 +530,8 @@ Merged Nov 27, 2026 · [PR #1744](https://github.com/thesysdev/openui/pull/1744)
 
 | Project | Pull request | Opened |
 |---|---|---|
+| libredb/libredb-studio | [fix(docs): note truncation when AI Describe drops tables](https://github.com/libredb/libredb-studio/pull/4216) | Jan 2 |
+| libredb/libredb-studio | [docs(embedding): name every browser key cleared at sign-out](https://github.com/libredb/libredb-studio/pull/4214) | Jan 2 |
 | elmohq/elmo | [refactor(lib): remove non-null assertions in report metrics](https://github.com/elmohq/elmo/pull/1514) | Jan 2 |
 | jupyterlite/jupyterlite | [docs: explain how packages are resolved with micropip and %pip](https://github.com/jupyterlite/jupyterlite/pull/2193) | Jan 2 |
 | elmohq/elmo | [refactor(web): move groupBy helper into lib/utils](https://github.com/elmohq/elmo/pull/1511) | Jan 2 |
